@@ -1,0 +1,378 @@
+﻿@model DoAnDatVeXemPhim.Models.PayMentVM
+
+@{
+    ViewBag.Title = "Thanh toán";
+}
+
+<style>
+
+    .qr-row span,
+    .qr-info-box strong,
+    .qr-info-box div {
+        color: #333 !important; 
+    }
+
+
+    #qrAmount {
+        color: #dc3545 !important;
+    }
+
+
+    #qrAccountNo {
+        color: #0d6efd !important;
+    }
+
+    .bank-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 10px;
+        max-height: 350px;
+        overflow-y: auto;
+        padding: 10px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 8px;
+    }
+
+   
+    .bank-item {
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        background: #fff;
+        height: 90px; 
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        overflow: hidden;
+    }
+
+        .bank-item:hover {
+            border-color: #e50914;
+            box-shadow: 0 4px 12px rgba(229, 9, 20, 0.15);
+            transform: translateY(-2px);
+        }
+
+        
+        .bank-item img {
+            height: 40px !important; 
+            width: auto !important; 
+            max-width: 100% !important; 
+            object-fit: contain !important; 
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        
+        .bank-item span {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.2;
+            
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+</style>
+
+<link rel="stylesheet" href="/assets/css/Payment.css" />
+<link rel="stylesheet" href="/assets/css/QRPayment.css" />
+
+<div class="container payment-container">
+    <div class="payment-header">
+        <h1>Thanh toán</h1>
+        <p class="payment-subtitle">Vui lòng kiểm tra lại thông tin và chọn phương thức thanh toán.</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-7">
+            <div class="payment-card">
+                <h2 class="section-title">Chi tiết đơn hàng</h2>
+
+                <div class="booking-details">
+                    <img src="@Model.PosterUrl" alt="@Model.MovieName" class="movie-thumbnail">
+
+                    <div class="booking-info">
+                        <div class="movie-title-payment">@Model.MovieName</div>
+                        <div class="booking-detail-item">
+                            <strong>Rạp:</strong> @Model.CinemaName <br />
+                            <strong>Phòng:</strong> @Model.RoomName
+                        </div>
+                        <div class="booking-detail-item">
+                            <strong>Thời gian:</strong> @Model.StartTime.ToString(@"hh\:mm") - @Model.ShowDate.ToString("dd/MM/yyyy")
+                        </div>
+                        <div class="booking-detail-item">
+                            <strong>Ghế:</strong>
+                            <span class="badge bg-warning text-dark">
+                                @string.Join(", ", Model.SeatNames)
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <hr />
+
+                <div class="price-summary">
+                    <div class="price-summary-row">
+                        <span class="price-label">Giá vé tạm tính</span>
+                        <span class="price-value">@String.Format("{0:N0} ₫", Model.TicketAmount)</span>
+                    </div>
+                    <div class="price-summary-row">
+                        <span class="price-label">Phí dịch vụ</span>
+                        <span class="price-value">@String.Format("{0:N0} ₫", Model.ServiceFee)</span>
+                    </div>
+                    <div class="price-summary-row total">
+                        <span class="price-label">TỔNG CỘNG</span>
+                        <span class="total-price">@String.Format("{0:N0} ₫", Model.TotalAmount)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-5">
+            <div class="payment-card">
+                <h2 class="section-title">Phương thức thanh toán</h2>
+
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <input type="radio" name="paymentMethod" id="ewallet" value="ewallet" checked />
+                        <label for="ewallet" class="payment-method-label">
+                            <div class="radio-custom"></div>
+                            <i class="fas fa-wallet payment-method-icon" style="color:#a50064"></i>
+                            <span class="payment-method-text">Ví Momo / ZaloPay</span>
+                        </label>
+                    </div>
+
+                    <div class="payment-method">
+                        <input type="radio" name="paymentMethod" id="bankcard" value="bankcard" />
+                        <label for="bankcard" class="payment-method-label">
+                            <div class="radio-custom"></div>
+                            <i class="fas fa-university payment-method-icon" style="color:#0056b3"></i>
+                            <span class="payment-method-text">Chuyển khoản Ngân hàng (QR)</span>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-payment-submit btn-block w-100"
+                        data-amount="@Model.TotalAmount">
+                    THANH TOÁN @String.Format("{0:N0} đ", Model.TotalAmount)
+                </button>
+
+                <div class="payment-note mt-3 text-center">
+                    <small><i class="fas fa-lock"></i> Thông tin được bảo mật tuyệt đối</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="bankSelectorContainer" class="bank-selector-container" style="display: none;">
+    <div class="bank-selector-header">
+        <h5 class="mb-0"><i class="fas fa-university"></i> Chọn ngân hàng</h5>
+        <button type="button" class="btn-close-bank" onclick="document.getElementById('bankSelectorContainer').style.display='none'">&times;</button>
+    </div>
+
+    <div class="bank-search-box">
+        <input type="text" id="bankSearchInput" placeholder="Tìm ngân hàng (VD: MB, Vietcombank...)">
+        <i class="fas fa-search"></i>
+    </div>
+
+    <div id="bankLoading" class="bank-loading text-center py-3">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2">Đang tải danh sách ngân hàng...</p>
+    </div>
+
+    <div id="bankGrid" class="bank-grid"></div>
+
+    <input type="hidden" id="selectedBankId" value="MB">
+</div>
+
+<div id="qrModalOverlay" class="qr-modal-overlay">
+    <div class="qr-modal">
+        <div class="qr-modal-header">
+            <h3><i class="fas fa-qrcode"></i> Quét mã để thanh toán</h3>
+            <button class="qr-modal-close" onclick="closeQRModal()"><i class="fas fa-times"></i></button>
+        </div>
+
+        <div class="qr-modal-body">
+            <div id="qrLoading" class="qr-loading">
+                <div class="spinner-border text-success" role="status"></div>
+                <p>Đang tạo mã QR thanh toán...</p>
+            </div>
+
+            <div id="qrContent" style="display: none;">
+                <div class="text-center mb-3">
+                    <img id="qrCodeImage" class="qr-code-image img-fluid" src="" alt="QR Code">
+                </div>
+
+                <div class="qr-info-box">
+                    <div class="qr-row">
+                        <span>Chủ tài khoản:</span>
+                        <strong id="qrAccountName" class="text-uppercase"></strong>
+                    </div>
+                    <div class="qr-row">
+                        <span>Số tài khoản:</span>
+                        <strong id="qrAccountNo" class="text-primary"></strong>
+                    </div>
+                    <div class="qr-row">
+                        <span>Số tiền:</span>
+                        <strong id="qrAmount" class="text-danger fs-5"></strong>
+                    </div>
+                    <div class="qr-row content-row">
+                        <span>Nội dung:</span>
+                        <div class="copy-box">
+                            <strong id="qrTransferContent"></strong>
+                            <button class="btn-copy" onclick="copyTransferContent()"><i class="fas fa-copy"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3" style="font-size: 0.9rem;">
+                    <i class="fas fa-exclamation-circle"></i> Vui lòng chuyển <strong>ĐÚNG SỐ TIỀN</strong> và <strong>ĐÚNG NỘI DUNG</strong>.
+                </div>
+
+                @using (Html.BeginForm("ConfirmPayment", "Movies", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <input type="hidden" name="SelectedIdsStr" value="@Model.SelectedIdsStr" />
+                    <input type="hidden" name="TotalAmount" value="@Model.TotalAmount" />
+                    <input type="hidden" name="paymentMethod" id="formPaymentMethod" />
+
+                    <button type="submit" class="btn btn-success w-100 py-2 mt-2 fw-bold">
+                        <i class="fas fa-check-circle"></i> TÔI ĐÃ THANH TOÁN
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+       
+        const isUserLoggedIn = @(Session["customer"] != null ? "true" : "false");
+        let allBanks = [];
+        let selectedBankId = 'MB'; 
+
+        
+        async function fetchBanks() {
+            const loading = document.getElementById('bankLoading');
+            const grid = document.getElementById('bankGrid');
+
+            if(allBanks.length > 0) return; 
+
+            try {
+                loading.style.display = 'block';
+                const res = await fetch('https://api.vietqr.io/v2/banks');
+                const data = await res.json();
+
+                if (data.code === '00') {
+                    allBanks = data.data;
+                    renderBanks(allBanks);
+                }
+            } catch (err) {
+                console.error(err);
+                grid.innerHTML = '<p class="text-danger">Lỗi tải danh sách ngân hàng</p>';
+            } finally {
+                loading.style.display = 'none';
+            }
+        }
+
+        function renderBanks(banks) {
+            const grid = document.getElementById('bankGrid');
+            grid.innerHTML = banks.map(b => `
+                <div class="bank-item" onclick="chooseBank('${b.code}', '${b.shortName}')">
+                    <img src="${b.logo}" alt="${b.code}">
+                    <span>${b.shortName}</span>
+                </div>
+            `).join('');
+        }
+
+        function chooseBank(code, name) {
+            selectedBankId = code; 
+            document.getElementById('bankSelectorContainer').style.display = 'none';
+            alert(`Đã chọn ngân hàng: ${name}`);
+        }
+
+        
+        document.querySelector('.btn-payment-submit').addEventListener('click', function(e) {
+            if (!isUserLoggedIn) {
+                alert("Phiên đăng nhập hết hạn. Vui lòng đăng nhập lại.");
+                window.location.href = "/Home/Login";
+                return;
+            }
+
+            
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const amount = this.getAttribute('data-amount');
+
+            document.getElementById('formPaymentMethod').value = method;
+            
+            const content = "BOOK " + Math.floor(Math.random() * 900000 + 100000);
+
+            
+            openQRModal(amount, content);
+        });
+
+        
+        function openQRModal(amount, content) {
+            const modal = document.getElementById('qrModalOverlay');
+            const loading = document.getElementById('qrLoading');
+            const body = document.getElementById('qrContent');
+
+            modal.classList.add('active');
+            loading.style.display = 'block';
+            body.style.display = 'none';
+
+         
+            const MY_BANK_ID = "970422"; 
+            const MY_ACCOUNT_NO = "0889916597";
+            const MY_ACCOUNT_NAME = "PHAM TRUONG THONG";
+
+            // Tạo link QR
+            const qrSource = `https://img.vietqr.io/image/${selectedBankId}-${MY_ACCOUNT_NO}-compact2.png?amount=${amount}&addInfo=${content}&accountName=${MY_ACCOUNT_NAME}`;
+
+            // Gán dữ liệu lên giao diện
+            document.getElementById('qrCodeImage').src = qrSource;
+            document.getElementById('qrAccountName').innerText = MY_ACCOUNT_NAME;
+            document.getElementById('qrAccountNo').innerText = MY_ACCOUNT_NO;
+            document.getElementById('qrAmount').innerText = parseFloat(amount).toLocaleString('vi-VN') + " đ";
+            document.getElementById('qrTransferContent').innerText = content;
+
+            // Giả lập loading ảnh
+            setTimeout(() => {
+                loading.style.display = 'none';
+                body.style.display = 'block';
+            }, 1500);
+        }
+
+        function closeQRModal() {
+            document.getElementById('qrModalOverlay').classList.remove('active');
+        }
+
+        function copyTransferContent() {
+            const text = document.getElementById('qrTransferContent').innerText;
+            navigator.clipboard.writeText(text);
+            alert("Đã sao chép nội dung chuyển khoản!");
+        }
+
+        
+        document.querySelectorAll('input[name="paymentMethod"]').forEach(r => {
+            r.addEventListener('change', function() {
+                if(this.value === 'bankcard') {
+                    document.getElementById('bankSelectorContainer').style.display = 'block';
+                    fetchBanks();
+                } else {
+                    document.getElementById('bankSelectorContainer').style.display = 'none';
+                }
+            })
+        });
+    </script>
+}

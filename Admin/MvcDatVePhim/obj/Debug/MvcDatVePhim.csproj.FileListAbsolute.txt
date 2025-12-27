@@ -1,0 +1,332 @@
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll.config
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.pdb
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe.config
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.rsp
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe.config
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.rsp
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Managed.Core.targets
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.AppContext.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Collections.Immutable.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Console.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Globalization.Calendars.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Http.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Sockets.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Reflection.Metadata.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.ValueTuple.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XmlDocument.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe.config
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.rsp
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe.config
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.Web.Infrastructure.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\WebGrease.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.pdb
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.AssemblyReference.cache
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.CoreCompileInputs.cache
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.CopyComplete
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.pdb
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.dll
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.xml
+D:\LuuTruSinhVien\C#\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.AssemblyReference.cache
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.CoreCompileInputs.cache
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Managed.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.AppContext.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Collections.Immutable.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Console.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Globalization.Calendars.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Http.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Sockets.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Reflection.Metadata.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.ValueTuple.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XmlDocument.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.Web.Infrastructure.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\WebGrease.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\WEB ADMIN\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVe.9AEC6B7F.Up2Date
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll.config
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\MvcDatVePhim.pdb
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.exe.config
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csc.rsp
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.exe.config
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\csi.rsp
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.CSharp.Core.targets
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Managed.Core.targets
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.VisualBasic.Core.targets
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\Microsoft.Win32.Primitives.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.AppContext.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Collections.Immutable.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Console.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Diagnostics.StackTrace.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Globalization.Calendars.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.Compression.ZipFile.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.Primitives.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Http.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Net.Sockets.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Reflection.Metadata.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Encoding.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Primitives.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Text.Encoding.CodePages.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Threading.Tasks.Extensions.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.ValueTuple.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.ReaderWriter.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XmlDocument.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\System.Xml.XPath.XDocument.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.exe.config
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\vbc.rsp
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe.config
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.Web.Infrastructure.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\WebGrease.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\EntityFramework.SqlServer.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Newtonsoft.Json.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Helpers.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Mvc.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Optimization.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.Razor.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Deployment.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\System.Web.WebPages.Razor.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Antlr3.Runtime.pdb
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.AssemblyReference.cache
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.CoreCompileInputs.cache
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVe.9AEC6B7F.Up2Date
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.dll
+C:\Users\THANH SON\Downloads\MvcDatVePhim\MvcDatVePhim\obj\Debug\MvcDatVePhim.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\MvcDatVePhim.dll.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\MvcDatVePhim.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\MvcDatVePhim.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csc.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csc.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csc.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csi.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csi.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\csi.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.CSharp.Scripting.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.Scripting.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.amd64.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.DiaSymReader.Native.x86.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.Managed.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\Microsoft.Win32.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.AppContext.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Collections.Immutable.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Console.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Diagnostics.DiagnosticSource.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Diagnostics.FileVersionInfo.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Diagnostics.StackTrace.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Globalization.Calendars.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.IO.Compression.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.IO.Compression.ZipFile.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.IO.FileSystem.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Net.Http.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Net.Sockets.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Reflection.Metadata.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Runtime.InteropServices.RuntimeInformation.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Algorithms.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Encoding.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.Primitives.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Security.Cryptography.X509Certificates.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Text.Encoding.CodePages.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Threading.Tasks.Extensions.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.ValueTuple.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Xml.ReaderWriter.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Xml.XmlDocument.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Xml.XPath.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\System.Xml.XPath.XDocument.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\vbc.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\vbc.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\vbc.rsp
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\roslyn\VBCSCompiler.exe.config
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Antlr3.Runtime.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\EntityFramework.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\EntityFramework.SqlServer.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Microsoft.Web.Infrastructure.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Newtonsoft.Json.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Helpers.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Mvc.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Optimization.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Razor.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.Deployment.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.Razor.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\WebGrease.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\EntityFramework.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\EntityFramework.SqlServer.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Newtonsoft.Json.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Helpers.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Mvc.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Optimization.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.Razor.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.Deployment.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\System.Web.WebPages.Razor.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Antlr3.Runtime.pdb
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.AssemblyReference.cache
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\obj\Debug\MvcDatVePhim.csproj.CoreCompileInputs.cache
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\obj\Debug\MvcDatVe.9AEC6B7F.Up2Date
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\obj\Debug\MvcDatVePhim.dll
+D:\DU_LIEU_SINH_VIEN\LTW (MVC)\final\doan\Admin\MvcDatVePhim\obj\Debug\MvcDatVePhim.pdb

@@ -1,0 +1,704 @@
+﻿/* ============================================= */
+/* QR PAYMENT MODAL CSS */
+/* ============================================= */
+
+/* Modal Overlay */
+.qr-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 9999;
+    animation: fadeIn 0.3s ease;
+}
+
+    .qr-modal-overlay.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Modal Container */
+.qr-modal {
+    background: white;
+    border-radius: 20px;
+    padding: 0;
+    max-width: 450px;
+    width: 90%;
+    max-height: 90vh;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Modal Header */
+.qr-modal-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    text-align: center;
+    position: relative;
+}
+
+    .qr-modal-header h3 {
+        margin: 0;
+        font-size: 1.5rem;
+        font-weight: 700;
+    }
+
+    .qr-modal-header p {
+        margin: 5px 0 0 0;
+        opacity: 0.9;
+        font-size: 0.9rem;
+    }
+
+.qr-modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+    .qr-modal-close:hover {
+        background: rgba(255, 255, 255, 0.3);
+        transform: rotate(90deg);
+    }
+
+/* Modal Body */
+.qr-modal-body {
+    padding: 30px;
+    text-align: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(90vh - 100px);
+}
+
+    /* Scrollbar styling */
+    .qr-modal-body::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .qr-modal-body::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+
+    .qr-modal-body::-webkit-scrollbar-thumb {
+        background: #667eea;
+        border-radius: 10px;
+    }
+
+        .qr-modal-body::-webkit-scrollbar-thumb:hover {
+            background: #5568d3;
+        }
+
+/* Bank Info */
+.qr-bank-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    background: linear-gradient(135deg, #f5f7ff 0%, #e8ebff 100%);
+    padding: 15px 20px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.qr-bank-logo {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+    object-fit: contain;
+    background: white;
+    padding: 5px;
+}
+
+.qr-bank-details {
+    text-align: left;
+}
+
+    .qr-bank-details strong {
+        color: #667eea;
+        font-size: 1.1rem;
+        display: block;
+    }
+
+    .qr-bank-details small {
+        color: #666;
+        font-size: 0.85rem;
+    }
+
+/* QR Code Container */
+.qr-code-container {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+.qr-code-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Payment Info */
+.qr-payment-info {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.qr-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px dashed #dee2e6;
+}
+
+    .qr-info-row:last-child {
+        border-bottom: none;
+    }
+
+.qr-info-label {
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.qr-info-value {
+    color: #333;
+    font-weight: 700;
+    font-size: 1rem;
+    text-align: right;
+}
+
+    .qr-info-value.highlight {
+        color: #667eea;
+        font-size: 1.3rem;
+    }
+
+/* Copy Button */
+.qr-copy-btn {
+    background: none;
+    border: none;
+    color: #667eea;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    font-size: 0.9rem;
+}
+
+    .qr-copy-btn:hover {
+        background: #f5f7ff;
+    }
+
+    .qr-copy-btn i {
+        margin-left: 5px;
+    }
+
+/* Account Info */
+.qr-account-info {
+    background: linear-gradient(135deg, #fff9e6 0%, #fff3cd 100%);
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: left;
+}
+
+    .qr-account-info p {
+        margin: 5px 0;
+        font-size: 0.9rem;
+        color: #856404;
+    }
+
+    .qr-account-info strong {
+        color: #533f03;
+    }
+
+/* Instructions */
+.qr-instructions {
+    background: #e8f5e9;
+    border-left: 4px solid #4caf50;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+    .qr-instructions h5 {
+        color: #2e7d32;
+        font-size: 1rem;
+        margin-bottom: 10px;
+        font-weight: 700;
+    }
+
+    .qr-instructions ol {
+        margin: 0;
+        padding-left: 20px;
+        color: #1b5e20;
+    }
+
+    .qr-instructions li {
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+
+/* Checking Status */
+.qr-checking-status {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #2196f3;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+    .qr-checking-status i {
+        color: #2196f3;
+        font-size: 1.5rem;
+        margin-right: 10px;
+        animation: pulse 1.5s ease-in-out infinite;
+    }
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.qr-checking-status p {
+    margin: 5px 0;
+    color: #0d47a1;
+    font-weight: 600;
+}
+
+/* Countdown Timer */
+.qr-countdown {
+    text-align: center;
+    color: #dc3545;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-top: 15px;
+    padding: 10px;
+    background: #fff5f5;
+    border-radius: 8px;
+}
+
+    .qr-countdown i {
+        margin-right: 8px;
+    }
+
+/* Loading Spinner */
+.qr-loading {
+    display: none;
+    text-align: center;
+    padding: 20px;
+}
+
+    .qr-loading.active {
+        display: block;
+    }
+
+    .qr-loading i {
+        font-size: 3rem;
+        color: #667eea;
+        animation: spin 1s linear infinite;
+    }
+
+@keyframes spin {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.qr-loading p {
+    margin-top: 15px;
+    color: #666;
+}
+
+/* ============================================= */
+/* BANK SELECTOR CSS (Bổ sung phần còn thiếu)    */
+/* ============================================= */
+
+/* Khung chứa phần chọn ngân hàng */
+.bank-selector-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    animation: fadeIn 0.3s ease;
+}
+
+    .bank-selector-container h5 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+/* Ô tìm kiếm ngân hàng */
+.bank-search-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+    .bank-search-box input {
+        width: 100%;
+        padding: 12px 15px 12px 40px;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        transition: all 0.3s;
+        background: #f9f9f9;
+    }
+
+        .bank-search-box input:focus {
+            outline: none;
+            border-color: #e50914; /* Màu đỏ chủ đạo */
+            background: #fff;
+            box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.1);
+        }
+
+    .bank-search-box i {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #999;
+    }
+
+/* Lưới hiển thị ngân hàng */
+.bank-grid {
+    display: grid;
+    /* Tự động chia cột: mỗi cột tối thiểu 100px */
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 12px;
+    max-height: 400px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+/* Từng thẻ ngân hàng */
+.bank-item {
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 12px 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fff;
+    height: 100%;
+}
+
+    .bank-item:hover {
+        border-color: #e50914;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    /* Khi ngân hàng được chọn */
+    .bank-item.selected {
+        border-color: #e50914;
+        background-color: #fff5f5;
+        box-shadow: 0 0 0 2px #e50914;
+    }
+
+/* Logo ngân hàng */
+.bank-logo {
+    height: 40px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 8px;
+}
+
+    .bank-logo img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+
+/* Tên ngân hàng */
+.bank-short-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #333;
+    margin-bottom: 2px;
+}
+
+.bank-name {
+    font-size: 0.75rem;
+    color: #666;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Giới hạn 2 dòng */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    line-height: 1.2;
+}
+
+.bank-code {
+    display: none; /* Ẩn mã bank đi cho gọn, chỉ dùng để search */
+}
+
+/* Loading & Error States */
+.bank-loading, .bank-error, .bank-no-results {
+    text-align: center;
+    padding: 30px;
+    color: #666;
+}
+
+    .bank-loading i {
+        color: #e50914;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        animation: spin 1s linear infinite;
+    }
+
+/* Phần hiển thị ngân hàng ĐÃ chọn (bên trên ô tìm kiếm) */
+.selected-bank-display {
+    display: none; /* Ẩn mặc định */
+    align-items: center;
+    background: #f0f9ff;
+    border: 1px solid #b3e5fc;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    animation: slideDown 0.3s ease;
+}
+
+    .selected-bank-display.show {
+        display: flex;
+    }
+
+    .selected-bank-display img {
+        height: 35px;
+        width: auto;
+        margin-right: 15px;
+        background: #fff;
+        padding: 2px;
+        border-radius: 4px;
+    }
+
+.selected-bank-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+    .selected-bank-info strong {
+        color: #0277bd;
+    }
+
+/* Scrollbar đẹp cho danh sách */
+.bank-grid::-webkit-scrollbar {
+    width: 6px;
+}
+
+.bank-grid::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.bank-grid::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 4px;
+}
+
+    .bank-grid::-webkit-scrollbar-thumb:hover {
+        background: #999;
+    }
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Success Modal */
+.success-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    animation: fadeIn 0.3s ease;
+}
+
+    .success-modal-overlay.active {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+.success-modal {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    animation: slideUp 0.4s ease;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    animation: scaleIn 0.5s ease;
+}
+
+    .success-icon i {
+        color: white;
+        font-size: 3rem;
+    }
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.success-modal h3 {
+    color: #4caf50;
+    margin-bottom: 15px;
+    font-size: 1.8rem;
+}
+
+.success-modal p {
+    color: #666;
+    margin-bottom: 10px;
+    font-size: 1rem;
+}
+
+.success-modal .payment-id {
+    background: #f1f8f4;
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+    .success-modal .payment-id strong {
+        color: #2e7d32;
+        font-size: 1.2rem;
+    }
+
+.success-modal .btn-close {
+    background: linear-gradient(135deg, #4caf50 0%, #66bb6a 100%);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+    .success-modal .btn-close:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+    }
+
+/* Responsive */
+@media (max-width: 576px) {
+    .qr-modal {
+        width: 95%;
+        max-width: none;
+    }
+
+    .qr-modal-body {
+        padding: 20px;
+    }
+
+    .qr-code-image {
+        width: 200px;
+        height: 200px;
+    }
+
+    .qr-bank-info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .qr-bank-details {
+        text-align: center;
+    }
+}

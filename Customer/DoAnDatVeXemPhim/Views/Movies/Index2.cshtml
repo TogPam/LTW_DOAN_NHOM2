@@ -1,0 +1,155 @@
+﻿@model IEnumerable<DoAnDatVeXemPhim.Models.Movie>
+
+@{
+    ViewBag.Title = "Phim Sắp Chiếu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    /* CSS cho thanh tìm kiếm bị khóa */
+    .search-container {
+        margin: 20px auto;
+        max-width: 600px;
+        position: relative;
+        opacity: 0.6; /* Làm mờ để biết là bị khóa */
+        cursor: not-allowed;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 12px 50px 12px 20px;
+        border-radius: 30px;
+        border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        pointer-events: none; /* Chặn chuột click vào */
+    }
+
+    .btn-search-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #aaa;
+        font-size: 1.2rem;
+        pointer-events: none; /* Chặn click */
+    }
+
+    /* CSS cho thẻ phim bị khóa */
+    .movie-card-locked {
+        background: #1f1f1f;
+        border-radius: 8px;
+        overflow: hidden;
+        transition: none; /* Tắt hiệu ứng phóng to */
+        cursor: default; /* Chuột không biến thành bàn tay */
+        position: relative;
+    }
+
+        .movie-card-locked:hover {
+            transform: none; /* Không nhúc nhích khi hover */
+            box-shadow: none;
+        }
+
+        /* Làm tối ảnh poster một chút */
+        .movie-card-locked .movie-poster {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            opacity: 0.8;
+        }
+</style>
+
+<div class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">Phim Sắp Chiếu</h1>
+        <p class="hero-subtitle">Khám phá những siêu phẩm điện ảnh sắp ra mắt</p>
+
+        <div class="search-container">
+            <input type="text" class="search-input"
+                   placeholder="Tính năng tìm kiếm chưa khả dụng..."
+                   disabled />
+            <button type="button" class="btn-search-icon" disabled>
+                <i class="fas fa-lock"></i>
+            </button>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="Hành động">Hành động</button>
+            <button class="filter-btn" data-filter="Hài">Hài</button>
+            <button class="filter-btn" data-filter="Hoạt hình">Hoạt hình</button>
+            <button class="filter-btn" data-filter="Kinh dị">Kinh dị</button>
+            <button class="filter-btn" data-filter="Tình cảm">Tình cảm</button>
+            <button class="filter-btn" data-filter="Viễn tưởng">Viễn tưởng</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    @if (!Model.Any(m => m.IsActive == false))
+    {
+        <div style="text-align: center; padding: 50px; color: #aaa;">
+            <i class="fas fa-film" style="font-size: 3rem; margin-bottom: 20px;"></i>
+            <h3>Hiện chưa có phim sắp chiếu</h3>
+        </div>
+    }
+    else
+    {
+        <div class="movies-grid">
+            @foreach (var movie in Model.Where(m => m.IsActive == false))
+            {
+                <div class="movie-card movie-card-locked"
+                     data-genres="@string.Join(",", movie.Genres.Select(g => g.GenreName))">
+
+                    <img src="@movie.PosterUrl" alt="Poster @movie.MovieName" class="movie-poster">
+
+                    <div class="movie-info">
+                        <h3 class="movie-title">@movie.MovieName</h3>
+                        <p class="movie-genre">
+                            @foreach (var mg in movie.Genres)
+                            {
+                                <span>@mg.GenreName</span>@(mg != movie.Genres.Last() ? ", " : "")
+                            }
+                        </p>
+
+                        <div class="d-flex justify-content-between align-items-center mt-2">
+                            <span class="badge bg-secondary">Sắp ra mắt</span>
+                            <small class="text-muted"><i class="fas fa-lock"></i> Chưa mở bán</small>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn" disabled><i class="fas fa-chevron-right"></i></button>
+        </div>
+    }
+</div>
+
+<script>
+    
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const movies = document.querySelectorAll('.movie-card-locked'); 
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const selected = btn.dataset.filter;
+            movies.forEach(movie => {
+                const genres = movie.dataset.genres;
+                if (selected === "all" || genres.includes(selected)) {
+                    movie.style.display = "block";
+                } else {
+                    movie.style.display = "none";
+                }
+            });
+        });
+    });</script>

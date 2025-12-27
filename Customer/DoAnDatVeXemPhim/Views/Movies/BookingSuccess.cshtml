@@ -1,0 +1,90 @@
+﻿@{
+    ViewBag.Title = "Thanh Toán Thành Công!";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<DoAnDatVeXemPhim.Models.SusseccPaymentVM>
+
+<link rel="stylesheet" href="/assets/css/SusseccPayment.css" />
+
+<div class="success-payment-container">
+    <div class="success-header">
+        <div class="success-icon">Đặt vé thành công!</div>
+        <p class="success-subtitle">Cảm ơn bạn đã đặt vé. Dưới đây là danh sách vé của bạn.</p>
+    </div>
+
+    <div class="tickets-wrapper" style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center;">
+
+        @foreach (var ticket in Model)
+        {
+            <div class="ticket-container" style="max-width: 800px; margin: 0 auto;">
+                <div class="ticket-content">
+                    <div class="qr-section">
+                        <div class="qr-code-wrapper">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=@ticket.TicketCode|@ticket.CustomerName|@ticket.MovieName|@ticket.SeatNames"
+                                 alt="QR Code" class="qr-img-downloadable" />
+                        </div>
+                    </div>
+
+                    <div class="ticket-info">
+                        <div class="info-header">
+                            <h3>@ticket.MovieName</h3> <span class="ticket-number">@ticket.TicketCode</span>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-label">Khách hàng</div>
+                            <div class="info-value">@ticket.CustomerName</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-label">Ghế</div>
+                            <div class="info-value">@ticket.SeatNames</div>
+                        </div>
+
+                        <div class="info-row">
+                            <div class="info-label">Giá vé</div>
+                            <div class="info-value highlight">@ticket.TotalAmount.ToString("N0") VNĐ</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+    </div>
+
+    <div class="action-buttons" style="margin-top: 30px;">
+        <button class="btn-action btn-download" onclick="downloadAllQR()">
+            <span>⬇</span> Tải tất cả vé
+        </button>
+        <a href="@Url.Action("Index", "Movies")">
+            <button class="btn-action btn-email">Về Trang Chủ</button>
+        </a>
+    </div>
+</div>
+
+<script>
+    function downloadAllQR() {
+        const images = document.querySelectorAll('.qr-img-downloadable');
+
+        images.forEach((img, index) => {
+            const url = img.src;
+            // Lấy tên phim tương ứng để đặt tên file
+            // (Dựa vào cấu trúc DOM: img -> div -> div -> div.ticket-content -> div.ticket-info -> h3)
+            const movieName = img.closest('.ticket-content').querySelector('h3').innerText;
+            const filename = `Ve_${movieName}_${index + 1}.png`;
+
+            fetch(url)
+                .then(response => response.blob())
+                .then(blob => {
+                    const link = document.createElement('a');
+                    link.href = URL.createObjectURL(blob);
+                    link.download = filename;
+                    document.body.appendChild(link);
+                    link.click();
+                    document.body.removeChild(link);
+                });
+        });
+
+        alert("Đang tải xuống các vé...");
+    }
+</script>

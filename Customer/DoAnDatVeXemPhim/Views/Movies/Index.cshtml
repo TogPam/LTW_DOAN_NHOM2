@@ -1,0 +1,173 @@
+﻿@model IEnumerable<DoAnDatVeXemPhim.Models.Movie>
+
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var currentSearch = Request.QueryString["searchString"];
+}
+
+<style>
+    .search-container {
+        margin: 20px auto;
+        max-width: 600px;
+        position: relative;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 12px 50px 12px 20px;
+        border-radius: 30px;
+        border: 1px solid rgba(255,255,255,0.2);
+        background: rgba(255,255,255,0.1);
+        color: #fff;
+        font-size: 1rem;
+        outline: none;
+        transition: all 0.3s;
+    }
+
+        .search-input:focus {
+            background: rgba(255,255,255,0.2);
+            border-color: #e50914;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.3);
+        }
+
+    .btn-search-icon {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #aaa;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: color 0.3s;
+    }
+
+        .btn-search-icon:hover {
+            color: #e50914;
+        }
+
+    .clear-search {
+        position: absolute;
+        right: 50px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #aaa;
+        font-size: 1rem;
+        text-decoration: none;
+    }
+
+        .clear-search:hover {
+            color: #fff;
+        }
+</style>
+
+<div class="hero-section">
+    <div class="container">
+        <h1 class="hero-title">Phim đang chiếu</h1>
+        <p class="hero-subtitle">Chọn một bộ phim để bắt đầu đặt vé</p>
+
+        <div class="search-container">
+            @using (Html.BeginForm("Index", "Movies", FormMethod.Get))
+            {
+                <input type="text" name="searchString" class="search-input"
+                       placeholder="Tìm kiếm phim..."
+                       value="@currentSearch" autocomplete="off" />
+
+                if (!string.IsNullOrEmpty(currentSearch))
+                {
+                    <a href="@Url.Action("Index", "Movies")" class="clear-search" title="Xóa tìm kiếm">
+                        <i class="fas fa-times"></i>
+                    </a>
+                }
+
+                <button type="submit" class="btn-search-icon">
+                    <i class="fas fa-search"></i>
+                </button>
+            }
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-filter="all">Tất cả</button>
+            <button class="filter-btn" data-filter="Hành động">Hành động</button>
+            <button class="filter-btn" data-filter="Hài">Hài</button>
+            <button class="filter-btn" data-filter="Hoạt hình">Hoạt hình</button>
+            <button class="filter-btn" data-filter="Kinh dị">Kinh dị</button>
+            <button class="filter-btn" data-filter="Tình cảm">Tình cảm</button>
+            <button class="filter-btn" data-filter="Viễn tưởng">Viễn tưởng</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    @if (!Model.Any(m => m.IsActive == true))
+    {
+        <div style="text-align: center; padding: 50px; color: #aaa;">
+            <i class="fas fa-film" style="font-size: 3rem; margin-bottom: 20px;"></i>
+            <h3>Không tìm thấy phim nào phù hợp</h3>
+            <p>Vui lòng thử từ khóa khác hoặc quay lại trang chủ.</p>
+            <a href="@Url.Action("Index", "Movies")" class="btn btn-register mt-3">Xem tất cả phim</a>
+        </div>
+    }
+    else
+    {
+        <div class="movies-grid">
+            @foreach (var movie in Model.Where(m => m.IsActive == true))
+            {
+                <div class="movie-card" data-genres="@string.Join(",", movie.Genres.Select(g => g.GenreName))"
+                     onclick="window.location.href='@Url.Action("Details", new {id = movie.MovieId})'">
+
+                    <img src="@movie.PosterUrl" alt="Poster @movie.MovieName" class="movie-poster">
+
+                    <div class="movie-info">
+                        <h3 class="movie-title">@movie.MovieName</h3>
+                        <p class="movie-genre">
+                            @foreach (var mg in movie.Genres)
+                            {
+                                <span>@mg.GenreName</span>@(mg != movie.Genres.Last() ? ", " : "")
+                            }
+                        </p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="pagination">
+            <button class="page-btn" disabled><i class="fas fa-chevron-left"></i></button>
+            <button class="page-btn active">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <span style="color: rgba(255,255,255,0.5);">...</span>
+            <button class="page-btn">8</button>
+            <button class="page-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+    }
+</div>
+
+<script>
+    // Giữ nguyên Script lọc client-side của bạn
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const movies = document.querySelectorAll('.movie-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            // active button
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const selected = btn.dataset.filter;
+
+            movies.forEach(movie => {
+                const genres = movie.dataset.genres;
+                // Logic lọc: Nếu chọn All hoặc chuỗi thể loại có chứa từ khóa
+                if (selected === "all" || genres.includes(selected)) {
+                    movie.style.display = "block";
+                } else {
+                    movie.style.display = "none";
+                }
+            });
+        });
+    });
+</script>

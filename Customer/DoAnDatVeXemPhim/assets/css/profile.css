@@ -1,0 +1,25 @@
+﻿.profile-container {
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.profile-card {
+    background: #1e1e2f;
+    padding: 20px;
+    border-radius: 10px;
+    color: #fff;
+    margin-bottom: 30px;
+}
+
+.ticket-card {
+    background: #2a2a3c;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+    .ticket-card h4 {
+        margin-bottom: 8px;
+        color: #ffcc00;
+    }

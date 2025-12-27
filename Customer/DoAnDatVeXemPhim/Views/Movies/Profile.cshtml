@@ -1,0 +1,89 @@
+﻿@model DoAnDatVeXemPhim.Models.ProfileVM
+
+@{
+    ViewBag.Title = "Thông tin cá nhân";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="~/assets/css/profile.css" />
+
+<div class="profile-container">
+    <div class="container">
+
+        <div class="profile-header">
+            <h2><i class="fas fa-user-circle"></i> Thông tin cá nhân</h2>
+        </div>
+
+        <div class="profile-card">
+            <div class="info-row">
+                <span class="label">Họ tên:</span>
+                <span class="value">@Model.FullName</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Số điện thoại:</span>
+                <span class="value">@Model.PhoneNumber</span>
+            </div>
+            <div class="info-row">
+                <span class="label">Email:</span>
+                <span class="value">@Model.Email</span>
+            </div>
+
+
+            @if (!string.IsNullOrEmpty(Model.MemberLevel))
+            {
+                <div class="info-row">
+                    <span class="label">Ghi chú:</span>
+                    <span class="value">@Model.MemberLevel</span>
+                </div>
+            }
+        </div>
+
+        <h3 class="history-title"><i class="fas fa-ticket-alt"></i> Lịch sử đặt vé</h3>
+
+        @if (Model.Tickets == null || !Model.Tickets.Any())
+        {
+            <div class="alert alert-info">Bạn chưa đặt vé nào. Hãy đặt vé ngay để trải nghiệm!</div>
+        }
+        else
+        {
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>Phim</th>
+                            <th>Ngày chiếu</th>
+                            <th>Giờ chiếu</th>
+                            <th>Phòng</th>
+                            <th>Ghế</th>
+                            <th>Giá vé</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.Tickets)
+                        {
+                            <tr>
+                                <td class="movie-name">
+                                    @t.Booking.Showtime.Movie.MovieName
+                                </td>
+
+                                <td>
+                                    @t.Booking.Showtime.ShowDate.ToString("dd/MM/yyyy")
+                                </td>
+
+                                <td>
+                                    <span class="badge-time">@t.Booking.Showtime.StartTime</span>
+                                </td>
+
+                                <td>@t.Booking.Showtime.Room.RoomName</td>
+
+                                <td class="seat-code">@t.Seat.SeatCode</td>
+
+                                <td class="price">@t.Price.ToString("N0") đ</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </div>
+</div>

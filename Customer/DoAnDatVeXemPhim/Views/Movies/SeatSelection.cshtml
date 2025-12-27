@@ -1,0 +1,160 @@
+﻿@model DoAnDatVeXemPhim.Models.SeatSelectionVM
+@{ ViewBag.Title = "SeatSelection"; }
+
+<link rel="stylesheet" href="/assets/css/selection_seat.css" />
+
+<div class="container seat-selection-container">
+    <div class="booking-info-bar">
+        <div class="info-grid">
+            <div class="info-item">
+                <span class="info-label">Phim</span>
+                <span class="info-value">@ViewBag.MovieName</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Suất chiếu</span>
+                <span class="info-value">@ViewBag.StartTime.ToString(@"hh\:mm") - @ViewBag.ShowDate.ToString("dd/MM/yyyy")</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">Rạp</span>
+                <span class="info-value">@ViewBag.RoomName</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="seat-booking-layout">
+        <div class="seat-area">
+            <div class="screen"></div>
+
+            <div class="seat-container" id="seatGrid">
+                @{
+                    
+                    var seatGroups = Model.Seats
+                        .GroupBy(s => s.SeatCode.Substring(0, 1))
+                        .OrderBy(g => g.Key);
+                }
+
+                @foreach (var group in seatGroups)
+                {
+                    <div class="seat-row">
+                        <span class="row-label">@group.Key</span>
+
+                        @foreach (var seat in group.OrderBy(s => s.SeatCode))
+                        {
+                            
+                            var seatTypeStr = (seat.SeatType ?? "").Trim().ToUpper();
+                            var isVip = seatTypeStr == "VIP";
+
+                           
+                            var typeClass = isVip ? "vip" : "";
+                            var statusClass = seat.IsBooked ? "occupied" : "";
+                            var finalClass = $"seat {typeClass} {statusClass}".Trim();
+
+                            
+                            decimal basePrice = ViewBag.BasePrice ?? 0;
+                            decimal finalPrice = isVip ? (basePrice + 20000) : basePrice;
+
+                            <div class="@finalClass"
+                                 data-seat="@seat.SeatCode"
+                                 data-price="@Math.Round(finalPrice)">
+                                @(seat.SeatCode.Length > 1 ? seat.SeatCode.Substring(1) : seat.SeatCode)
+                            </div>
+                        }
+
+                        <span class="row-label">@group.Key</span>
+                    </div>
+                }
+            </div>
+
+            <div class="seat-legend">
+                <div class="legend-item"><div class="legend-icon available"></div> Thường</div>
+                <div class="legend-item"><div class="legend-icon chonvip" style="background-color: #ffe082; border: 1px solid #ffd54f;"></div> VIP</div>
+                <div class="legend-item"><div class="legend-icon selected"></div> Đang chọn</div>
+                <div class="legend-item"><div class="legend-icon occupied"></div> Đã đặt</div>
+            </div>
+        </div>
+
+        <div class="booking-summary">
+            <h2 class="summary-title">TÓM TẮT ĐẶT VÉ</h2>
+
+            <div class="summary-section">
+                <div class="summary-label">Ghế chọn (<span id="seatCount">0</span>)</div>
+                <div class="selected-seats-list" id="selectedSeatsList" style="min-height:30px; display:flex; flex-wrap:wrap; gap:5px;">
+                    <span style="font-size:0.9rem; color:#666; font-style:italic">Chưa chọn ghế</span>
+                </div>
+            </div>
+
+            <div class="price-breakdown">
+                <div class="price-row total">
+                    <span>Tổng cộng</span>
+                    <span id="totalPrice">0 đ</span>
+                </div>
+            </div>
+
+            <form action="@Url.Action("AddToCart", "Movies")" method="post" id="bookingForm">
+                <input type="hidden" name="ShowtimeId" value="@ViewBag.showtimeId" />
+                <input type="hidden" name="SelectedSeats" id="SelectedSeats" />
+                <input type="hidden" name="TotalPriceInput" id="TotalPriceInput" />
+                <button class="btn-confirm" id="btnConfirm" disabled>XÁC NHẬN THÊM VÉ</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        let selectedSeats = [];
+
+        
+        const currencyFormatter = new Intl.NumberFormat('vi-VN', {
+            style: 'currency',
+            currency: 'VND',
+        });
+
+        document.querySelectorAll('.seat:not(.occupied)').forEach(seat => {
+            seat.addEventListener('click', function () {
+                const seatCode = this.dataset.seat;
+                
+                const price = Number(this.dataset.price) || 0;
+
+                if (this.classList.contains('selected')) {
+                    this.classList.remove('selected');
+                    selectedSeats = selectedSeats.filter(s => s.code !== seatCode);
+                } else {
+                    this.classList.add('selected');
+                    selectedSeats.push({ code: seatCode, price: price });
+                }
+                updateUI();
+            });
+        });
+
+        function updateUI() {
+            const count = selectedSeats.length;
+            // Tính tổng tiền
+            const total = selectedSeats.reduce((sum, item) => sum + item.price, 0);
+
+            
+            document.getElementById('seatCount').innerText = count;
+
+           
+            const listEl = document.getElementById('selectedSeatsList');
+            if (count === 0) {
+                listEl.innerHTML = '<span style="font-size:0.9rem; color:#666; font-style:italic">Chưa chọn ghế</span>';
+            } else {
+                
+                listEl.innerHTML = selectedSeats.map(s =>
+                    `<span style="background:#e50914; padding:2px 8px; border-radius:4px; font-size:0.8rem;">${s.code}</span>`
+                ).join('');
+            }
+
+            
+            document.getElementById('totalPrice').innerText = currencyFormatter.format(total);
+
+           
+            document.getElementById('SelectedSeats').value = selectedSeats.map(s => s.code).join(',');
+            document.getElementById('TotalPriceInput').value = total;
+
+            
+            document.getElementById('btnConfirm').disabled = count === 0;
+        }
+    </script>
+}

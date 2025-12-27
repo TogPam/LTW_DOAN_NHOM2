@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="f823c12b30fa41a5abaea3beacdb322a" Name="Diagram1">
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Booking" Width="1.5" PointX="5.25" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Customer" Width="1.5" PointX="3" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Genre" Width="1.5" PointX="1.5" PointY="16" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Movie" Width="1.5" PointX="0.75" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.NavigationMenu" Width="1.5" PointX="7.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Payment" Width="1.5" PointX="7.5" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Room" Width="1.5" PointX="0.75" PointY="8.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Seat" Width="1.5" PointX="3" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Seat_Showtime" Width="1.5" PointX="5.25" PointY="8.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Showtime" Width="1.5" PointX="3" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.Ticket" Width="1.5" PointX="5.25" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="CinemaBookingDBModel.User" Width="1.5" PointX="9.75" PointY="4.375" IsExpanded="true" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Booking__Custome__60A75C0F" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Booking__Showtim__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Payment__Booking__6A30C649" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Ticket__BookingI__6477ECF3" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Showtime__MovieI__49C3F6B7" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Navigatio__Paren__6EF57B66" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Seat__RoomId__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Showtime__RoomId__4AB81AF0" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Seat_Show__SeatI__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Ticket__SeatId__656C112C" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.FK__Seat_Show__Showt__4E88ABD4" ManuallyRouted="false" />
+        <AssociationConnector Association="CinemaBookingDBModel.Movie_Genre" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

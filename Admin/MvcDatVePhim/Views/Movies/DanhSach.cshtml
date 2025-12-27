@@ -1,0 +1,140 @@
+﻿@model IEnumerable<MvcDatVePhim.Models.Movie>
+
+@{
+    ViewBag.Title = "Danh sách phim";
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Đảm bảo nhận Layout có sidebar tím
+}
+
+
+<div class="container-fluid py-2">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0">🎬 Quản lý danh sách phim</h3>
+            <p class="text-muted small">Quản lý các bộ phim đang và sắp chiếu tại rạp</p>
+        </div>
+        <a href="@Url.Action("Create")" class="btn btn-primary shadow-sm px-4">
+            <i class="fa fa-plus-circle me-2"></i> Thêm phim mới
+        </a>
+    </div>
+
+    <div class="stat-card p-4 shadow-sm border-0"> 
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 100px;">Poster</th>
+                        <th>Thông tin phim</th>
+                        <th>Thời lượng</th>
+                        <th>Ngày phát hành</th>
+                        <th class="text-center">Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <img src="@item.PosterUrl"
+                                     alt="Poster"
+                                     class="movie-poster shadow-sm"
+                                     style="width: 70px; height: 100px; object-fit: cover; border-radius: 8px;" />
+                            </td>
+
+                            <td>
+                                <div class="fw-bold text-dark">@item.MovieName</div>
+                                <div class="text-muted small text-truncate" style="max-width: 250px;">
+                                    @item.Description
+                                </div>
+                            </td>
+
+                            <td>
+                                <span class="badge bg-light text-dark border">
+                                    <i class="far fa-clock me-1 text-primary"></i> @item.Duration phút
+                                </span>
+                            </td>
+
+                            <td class="text-muted">
+                                @( item.ReleaseDate.ToString("dd/MM/yyyy") )
+                            </td>
+
+                            <td class="text-center">
+                                <!-- Chi tiết -->
+                                <a href="@Url.Action("Details", new { id = item.MovieId })" class="btn btn-info btn-sm me-1">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <!-- Sửa -->
+                                <a href="@Url.Action("Edit", new { id = item.MovieId })" class="btn btn-warning btn-sm me-1">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+
+                                @if (item.IsActive == true)
+                                {
+                                    <!-- Dừng chiếu (an toàn hơn xóa) -->
+                                    <a href="@Url.Action("DungChieu", new { id = item.MovieId })"
+                                       class="btn btn-warning btn-sm me-1"
+                                       onclick="return confirm('Dừng chiếu phim này? (Giữ lại dữ liệu)');">
+                                        <i class="fas fa-pause"></i>
+                                    </a>
+                                }
+
+                                <!-- Xóa vĩnh viễn (chỉ khi cần) -->
+                                <a href="@Url.Action("Delete", new { id = item.MovieId })"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Xóa VĨNH VIỄN phim? Chỉ dùng khi phim chưa có lịch chiếu!');">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Badge mờ chuyên nghiệp */
+    .badge-success-soft {
+        background-color: #e6f9ed;
+        color: #1e7e34;
+        border: 1px solid #c3e6cb;
+    }
+
+    .badge-danger-soft {
+        background-color: #fff0f0;
+        color: #dc3545;
+        border: 1px solid #f5c6cb;
+    }
+
+    /* Hiệu ứng cho các dòng bảng */
+    .table-hover tbody tr:hover {
+        background-color: #fcfaff;
+        transition: 0.3s;
+    }
+
+    /* Định dạng nút hành động */
+    .btn-white {
+        background-color: #fff;
+    }
+
+        .btn-white:hover {
+            background-color: #f8f9fa;
+        }
+
+    /* Thẻ bao ngoài bảng */
+    .stat-card {
+        background: #fff;
+        border-radius: 16px;
+        transition: all 0.3s;
+    }
+
+    /* Poster phim */
+    .movie-poster {
+        transition: transform 0.3s;
+    }
+
+        .movie-poster:hover {
+            transform: scale(1.1);
+        }
+</style>

@@ -1,0 +1,118 @@
+﻿@model List<DoAnDatVeXemPhim.Models.BookingCartItem>
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4 text-white">GIỎ HÀNG CỦA BẠN</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-warning text-center">Giỏ hàng trống. <a href="@Url.Action("Index", "Movies")">Đi đặt vé ngay!</a></div>
+    }
+    else
+    {
+        <form action="@Url.Action("Payment", "Movies")" method="post" id="cartForm">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;"><input type="checkbox" id="selectAll" onclick="toggleAll(this)" /></th>
+                            <th>Phim</th>
+                            <th>Suất chiếu</th>
+                            <th>Ghế</th>
+                            <th>Giá vé</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <input type="checkbox" name="selectedIds" value="@item.Id" class="item-check" onchange="updateTotal()" />
+                                </td>
+                                <td>
+                                    <div class="d-flex align-items-center">
+                                        <img src="@item.PosterUrl" style="width: 50px; height: 75px; object-fit: cover; margin-right: 10px;" />
+                                        <span>@item.MovieName</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    @item.ShowDate.ToString("dd/MM") - @item.StartTime.ToString(@"hh\:mm")<br />
+                                    <small class="text-muted">@item.RoomName</small>
+                                </td>
+                                <td><span class="badge bg-warning text-dark">@item.SelectedSeats</span></td>
+                                <td class="ticket-price" data-price="@item.TicketPrice">@item.TicketPrice.ToString("N0") đ</td>
+                                <td>
+                                    <button type="button" class="btn btn-danger btn-sm" onclick="removeItem('@item.Id')">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card bg-dark text-white p-3 mt-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h4>Tổng thanh toán: <span id="displayTotal" class="text-danger">0 đ</span></h4>
+                    <button type="submit" class="btn btn-success btn-lg" id="btnPayment" disabled>
+                        Tiến hành thanh toán
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <form id="deleteForm" action="@Url.Action("RemoveFromCart", "Movies")" method="post" style="display:none;">
+            <input type="hidden" name="id" id="deleteId" />
+        </form>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        // Hàm xóa item
+        function removeItem(id) {
+            if (confirm('Bạn có chắc muốn xóa vé này?')) {
+                document.getElementById('deleteId').value = id;
+                document.getElementById('deleteForm').submit();
+            }
+        }
+
+        // Hàm chọn tất cả
+        function toggleAll(source) {
+            checkboxes = document.getElementsByClassName('item-check');
+            for (var i = 0, n = checkboxes.length; i < n; i++) {
+                checkboxes[i].checked = source.checked;
+            }
+            updateTotal();
+        }
+
+        // Hàm tính lại tổng tiền khi check/uncheck
+        function updateTotal() {
+            var total = 0;
+            var checkboxes = document.getElementsByClassName('item-check');
+            var prices = document.getElementsByClassName('ticket-price');
+            var checkedCount = 0;
+
+            for (var i = 0; i < checkboxes.length; i++) {
+                if (checkboxes[i].checked) {
+                    // Lấy giá trị từ attribute data-price
+                    var price = parseFloat(prices[i].getAttribute('data-price'));
+                    total += price;
+                    checkedCount++;
+                }
+            }
+
+            // Hiển thị tiền
+            document.getElementById('displayTotal').innerText = total.toLocaleString('vi-VN') + ' đ';
+
+            // Disable nút thanh toán nếu chưa chọn gì
+            document.getElementById('btnPayment').disabled = (checkedCount === 0);
+        }
+    </script>
+}

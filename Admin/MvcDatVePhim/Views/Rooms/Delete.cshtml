@@ -1,0 +1,132 @@
+﻿@model MvcDatVePhim.Models.Room
+
+@{
+    ViewBag.Title = "Xác nhận xóa phòng chiếu";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 col-md-8">
+            <div class="card shadow-lg border-0 rounded-4">
+                <div class="card-header bg-danger p-4 text-center">
+                    <div class="mb-2">
+                        <i class="fas fa-exclamation-triangle text-white fa-3x"></i>
+                    </div>
+                    <h3 class="text-white fw-bold mb-0">Xác nhận xóa?</h3>
+                    <p class="text-white-50 mb-0 mt-2">Hành động này không thể hoàn tác!</p>
+                </div>
+
+                <div class="card-body p-4 p-md-5">
+                    <div class="alert alert-warning border-0 rounded-3 small">
+                        Bạn đang thực hiện xóa phòng chiếu khỏi hệ thống. Vui lòng kiểm tra kỹ thông tin bên dưới.
+                    </div>
+
+                    <div class="room-details mb-4">
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span class="text-muted">Tên phòng chiếu:</span>
+                            <span class="fw-bold text-dark">@Html.DisplayFor(model => model.RoomName)</span>
+                        </div>
+                        <div class="d-flex justify-content-between border-bottom py-2">
+                            <span class="text-muted">Sức chứa:</span>
+                            <span class="fw-bold text-dark"><i class="fas fa-chair me-1 text-primary"></i> @Html.DisplayFor(model => model.TotalSeats) Ghế</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-2">
+                            <span class="text-muted">Trạng thái hiện tại:</span>
+                            <span class="badge @(Model.Status == "Hoạt động" ? "bg-success" : "bg-secondary") rounded-pill">
+                                @Html.DisplayFor(model => model.Status)
+                            </span>
+                        </div>
+                    </div>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-danger btn-lg rounded-pill fw-bold shadow-sm">
+                                <i class="fas fa-trash-alt me-2"></i>Xác nhận xóa vĩnh viễn
+                            </button>
+
+                            <a href="@Url.Action("Index", "Movies")" class="btn btn-light btn-lg rounded-pill fw-bold border mt-2">
+                                <i class="fas fa-times me-2"></i>Hủy bỏ
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <p class="text-muted small">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Mẹo: Nếu phòng đang có lịch chiếu, hệ thống có thể từ chối xóa để bảo vệ dữ liệu.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background-color: #fdfdfd;
+    }
+
+    .rounded-4 {
+        border-radius: 1.25rem !important;
+    }
+
+    .card-header {
+        border-radius: 1.25rem 1.25rem 0 0 !important;
+    }
+
+    .btn-lg {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .btn-danger {
+        transition: all 0.3s;
+    }
+
+        .btn-danger:hover {
+            background-color: #bb2d3b;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 53, 69, 0.4) !important;
+        }
+
+    .room-details span {
+        font-size: 1.1rem;
+    }
+
+    /* Hiệu ứng rung nhẹ cho icon cảnh báo */
+    .fa-exclamation-triangle {
+        animation: shake 2s infinite;
+    }
+
+    @@keyframes shake {
+        0% {
+            transform: rotate(0deg);
+        }
+
+        5% {
+            transform: rotate(10deg);
+        }
+
+        10% {
+            transform: rotate(-10deg);
+        }
+
+        15% {
+            transform: rotate(10deg);
+        }
+
+        20% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(0deg);
+        }
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />

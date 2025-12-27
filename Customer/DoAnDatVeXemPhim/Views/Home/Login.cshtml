@@ -1,0 +1,36 @@
+﻿@model DoAnDatVeXemPhim.Models.User
+
+@{
+    ViewBag.Title = "Login";
+}
+
+
+<link href="/assets/css/auth.css" rel="stylesheet">
+
+<main class="d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+    <div class="login-card p-4" style="max-width: 520px; width: 100%;">
+        <h3 class="h5 text-center mb-3">Đăng nhập khách hàng</h3>
+
+        @using (Html.BeginForm())
+        {
+            <div class="mb-3">
+                <label class="form-label">User Name</label>
+                <input type="email" class="form-control" placeholder="email@abc.com" name="Username">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mật khẩu</label>
+                <input type="password" class="form-control" placeholder="••••••••" name="PasswordHash">
+            </div>
+
+            <div class="d-grid">
+                <button type="submit" class="btn btn-register">Đăng nhập</button>
+            </div>
+        }
+        @if (!string.IsNullOrEmpty(ViewBag.Error))
+        {
+            <div class="small mt-3 text-center" style="color: aliceblue !important;">
+                @ViewBag.Error
+            </div>
+        }
+    </div>
+</main>

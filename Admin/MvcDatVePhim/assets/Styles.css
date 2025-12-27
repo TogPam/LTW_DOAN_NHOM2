@@ -1,0 +1,168 @@
+﻿body {
+    background-color: #f5f6fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* SIDEBAR - CỐ ĐỊNH BÊN TRÁI */
+.sidebar {
+    width: 250px;
+    position: fixed; /* Giữ sidebar đứng yên khi cuộn trang */
+    height: 100vh;
+    left: 0;
+    top: 0;
+    background: #6f42c1; /* Màu tím chủ đạo */
+    padding: 20px 15px;
+    color: white;
+    z-index: 1000;
+}
+
+    .sidebar h4 {
+        text-align: center;
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    .sidebar a {
+        color: rgba(255, 255, 255, 0.8);
+        text-decoration: none;
+        display: block;
+        padding: 12px 20px;
+        border-radius: 10px;
+        margin-bottom: 5px;
+        transition: all 0.3s;
+    }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 500;
+        }
+
+        .sidebar a i {
+            width: 25px;
+        }
+
+/* NỘI DUNG CHÍNH - ĐẨY SANG PHẢI */
+.main {
+    margin-left: 250px; /* Phải bằng chiều rộng của sidebar */
+    padding: 30px;
+    min-height: 100vh;
+    box-sizing: border-box; /* Đảm bảo padding không làm tràn màn hình */
+}
+
+/* THẺ THỐNG KÊ (STAT CARD) */  
+.stat-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 20px;
+    height: 100%; /* Giúp các card cao bằng nhau trong 1 row */
+}
+
+    .stat-card h5, .stat-card h6 {
+        color: #6c757d;
+        font-size: 0.9rem;
+        margin-bottom: 10px;
+    }
+
+    .stat-card h3 {
+        font-weight: 700;
+        margin: 0;
+        color: #333;
+    }
+
+/* ĐỊNH DẠNG BẢNG (TABLE) */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+    .table thead th {
+        background-color: #f8f9fa;
+        border-bottom: 2px solid #dee2e6;
+        color: #495057;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle; /* Căn giữa nội dung so với hình ảnh */
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+/* ẢNH POSTER PHIM */
+.movie-poster {
+    width: 80px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* BADGE TRẠNG THÁI */
+.badge {
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+    .stat-card h6 {
+        color: #666;
+        font-size: 14px;
+        margin-bottom: 10px;
+    }
+
+    .stat-card h3 {
+        color: #333;
+        font-size: 28px;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+.badge {
+    padding: 5px 10px;
+    border-radius: 4px;
+}
+
+.month-navigator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #f8f9fa;
+    padding: 10px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+    .month-navigator h4 {
+        margin: 0;
+        flex-grow: 1;
+        text-align: center;
+        color: #333;
+    }
+
+.btn-nav {
+    min-width: 100px;
+}
+#index{
+    margin-left: 150px;
+}

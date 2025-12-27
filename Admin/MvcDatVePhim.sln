@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34031.279
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MvcDatVePhim", "MvcDatVePhim\MvcDatVePhim.csproj", "{4C2665A7-8A76-459B-93C1-F5C51912CE2C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4C2665A7-8A76-459B-93C1-F5C51912CE2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C2665A7-8A76-459B-93C1-F5C51912CE2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C2665A7-8A76-459B-93C1-F5C51912CE2C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C2665A7-8A76-459B-93C1-F5C51912CE2C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {276AAFE1-3BF9-4C97-A9FB-F4816FCD3D78}
+	EndGlobalSection
+EndGlobal

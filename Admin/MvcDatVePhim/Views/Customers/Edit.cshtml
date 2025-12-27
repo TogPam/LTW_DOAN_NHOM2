@@ -1,0 +1,81 @@
+﻿@model MvcDatVePhim.Models.Customer
+
+@{
+    ViewBag.Title = "Sửa thông tin khách hàng - " + Model.FullName;
+}
+
+<div class="container-fluid py-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-purple text-white text-center py-4">
+                    <h4 class="mb-0 fw-bold">Sửa thông tin khách hàng</h4>
+                </div>
+                <div class="card-body p-5">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.HiddenFor(model => model.CustomerId)
+                        @Html.HiddenFor(model => model.PasswordHash) <!-- Không cho sửa mật khẩu ở đây -->
+                        @Html.HiddenFor(model => model.RegisterDate)
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label fw-bold">Họ tên</label>
+                            <div class="col-sm-9">
+                                @Html.EditorFor(model => model.FullName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.FullName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label fw-bold">Email</label>
+                            <div class="col-sm-9">
+                                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label fw-bold">Số điện thoại</label>
+                            <div class="col-sm-9">
+                                @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-3">
+                            <label class="col-sm-3 col-form-label fw-bold">Tên đăng nhập</label>
+                            <div class="col-sm-9">
+                                @Html.EditorFor(model => model.Username, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.Username, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <label class="col-sm-3 col-form-label fw-bold">Ghi chú / Voucher</label>
+                            <div class="col-sm-9">
+                                @Html.TextAreaFor(model => model.Note, new { @class = "form-control", rows = 4 })
+                                @Html.ValidationMessageFor(model => model.Note, "", new { @class = "text-danger" })
+                                <div class="form-text">Có thể ghi thêm voucher hoàn tiền ở đây</div>
+                            </div>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="@Url.Action("Index")" class="btn btn-outline-secondary px-5 rounded-pill me-3">
+                                <i class="fas fa-times me-2"></i> Hủy bỏ
+                            </a>
+                            <button type="submit" class="btn btn-purple px-5 rounded-pill shadow">
+                                <i class="fas fa-save me-2"></i> Lưu thay đổi
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval") <!-- Để validation hoạt động -->
+}

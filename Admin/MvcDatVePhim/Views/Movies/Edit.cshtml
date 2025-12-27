@@ -1,0 +1,139 @@
+﻿@model MvcDatVePhim.Models.Movie
+
+@{
+    ViewBag.Title = "Chỉnh sửa phim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="mb-3">
+        <a href="@Url.Action("DanhSach")" class="text-decoration-none text-muted">
+            <i class="fa fa-arrow-left me-1"></i> Quay lại danh sách
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-10 offset-lg-1">
+            <div class="stat-card p-4 shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-4">
+                    <div>
+                        <h3 class="fw-bold mb-0 text-primary">✏️ Chỉnh sửa thông tin phim</h3>
+                        <p class="text-muted small mb-0">Cập nhật nội dung cho phim: <strong>@Model.MovieName</strong></p>
+                    </div>
+                    <span class="badge bg-light text-dark border">ID: #@Model.MovieId</span>
+                </div>
+
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    @Html.HiddenFor(model => model.MovieId) <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Tên phim</label>
+                                @Html.TextBoxFor(m => m.MovieName, new { @class = "form-control form-control-lg", placeholder = "Nhập tên phim..." })
+                                @Html.ValidationMessageFor(m => m.MovieName, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Thời lượng (phút)</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="far fa-clock text-primary"></i></span>
+                                        @Html.TextBoxFor(m => m.Duration, new { @class = "form-control", type = "number" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.Duration, "", new { @class = "text-danger small" })
+                                </div>
+
+                                <div class="col-md-6 mb-3">
+                                    <label class="form-label fw-bold">Ngày phát hành</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-white"><i class="far fa-calendar-alt text-primary"></i></span>
+                                        @Html.TextBoxFor(m => m.ReleaseDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                                    </div>
+                                    @Html.ValidationMessageFor(m => m.ReleaseDate, "", new { @class = "text-danger small" })
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Đạo Diễn</label>
+                                @Html.TextAreaFor(m => m.Director, new { @class = "form-control", rows = 2, placeholder = "Đạo Diễn..." })
+                                @Html.ValidationMessageFor(m => m.Director, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="mb-3">
+                                 <label class="form-label fw-bold">Diễn Viên</label>
+                                 @Html.TextAreaFor(m => m.Actors, new { @class = "form-control", rows = 2, placeholder = "Các Diễn Viên Chính..." })
+                                 @Html.ValidationMessageFor(m => m.Actors, "", new { @class = "text-danger small" })
+
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Mô tả nội dung</label>
+                                @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 6, placeholder = "Nhập tóm tắt phim..." })
+                                @Html.ValidationMessageFor(m => m.Description, "", new { @class = "text-danger small" })
+                            </div>
+
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Đường dẫn Poster (URL)</label>
+                                @Html.TextBoxFor(m => m.PosterUrl, new { @class = "form-control", id = "posterUrlInput", placeholder = "https://..." })
+                            </div>
+
+                            <div class="p-3 bg-light rounded-3 border mb-4">
+                                <div class="form-check form-switch d-flex justify-content-between align-items-center p-0">
+                                    <label class="form-check-label fw-bold mb-0" for="IsActive">Trạng thái hiển thị (Đang chiếu)</label>
+
+                                    <input type="checkbox"
+                                           class="form-check-input"
+                                           id="IsActive"
+                                           name="IsActive"
+                                           value="true"
+                                           style="width: 45px; height: 22px; cursor: pointer;"
+                                           @(Model.IsActive == true ? "checked" : "") />
+
+                                    @* Thẻ hidden này cực kỳ quan trọng để gửi giá trị false về server khi không tích chọn *@
+                                    <input type="hidden" name="IsActive" value="false" />
+                                </div>
+                                 
+                               
+                            </div>
+                            
+                        </div>
+
+                        <div class="col-md-4 border-start d-flex flex-column align-items-center">
+                            <label class="form-label fw-bold mb-3">Xem trước Poster</label>
+                            <div class="poster-preview shadow-sm border rounded overflow-hidden mb-3">
+                                <img id="imgPreview" src="@Model.PosterUrl" alt="Poster Preview" 
+                                     onerror="this.src='https://via.placeholder.com/300x450?text=No+Image+Found'"
+                                     style="width: 100%; height: auto; display: block;">
+                            </div>
+                            <small class="text-muted text-center italic">Hình ảnh sẽ tự động cập nhật khi bạn đổi URL</small>
+                        </div>
+
+                        <div class="col-12 text-end border-top pt-4 mt-2">
+                            <a href="@Url.Action("Index")" class="btn btn-light px-4 border me-2">Hủy bỏ</a>
+                            <button type="submit" class="btn btn-primary px-5 shadow-sm">
+                                <i class="fa fa-save me-1"></i> Cập nhật thay đổi
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-card { background: #fff; border-radius: 16px; }
+    .form-control:focus { border-color: #6f42c1; box-shadow: 0 0 0 0.25rem rgba(111, 66, 193, 0.1); }
+    .poster-preview { width: 250px; min-height: 350px; background: #f8f9fa; }
+    .btn-primary { background-color: #6f42c1; border: none; }
+    .btn-primary:hover { background-color: #59359a; }
+</style>
+
+<script>
+    // Script để xem trước ảnh ngay lập tức khi dán URL
+    document.getElementById('posterUrlInput').addEventListener('input', function () {
+        document.getElementById('imgPreview').src = this.value;
+    });
+</script>
+

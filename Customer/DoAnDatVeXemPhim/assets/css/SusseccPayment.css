@@ -1,0 +1,207 @@
+﻿.success-payment-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    padding: 40px 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.success-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.success-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #4ade80;
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+    .success-icon::before {
+        content: "✓";
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        background: #4ade80;
+        color: white;
+        border-radius: 50%;
+        font-size: 20px;
+    }
+
+.success-subtitle {
+    color: #94a3b8;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.ticket-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.ticket-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 0;
+}
+
+.qr-section {
+    background: linear-gradient(135deg, #334155 0%, #1e293b 100%);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 2px dashed #475569;
+}
+
+.qr-code-wrapper {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+    .qr-code-wrapper img {
+        display: block;
+        width: 180px;
+        height: 180px;
+    }
+
+.ticket-info {
+    padding: 40px;
+    color: white;
+}
+
+.info-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #334155;
+}
+
+    .info-header h3 {
+        color: #f1f5f9;
+        font-size: 16px;
+        font-weight: 600;
+        margin: 0;
+    }
+
+.ticket-number {
+    background: #334155;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: #94a3b8;
+}
+
+.info-row {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.info-label {
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.info-value {
+    color: #f1f5f9;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+    .info-value.highlight {
+        color: #ef4444;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+.action-buttons {
+    max-width: 900px;
+    margin: 30px auto 0;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.btn-action {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+.btn-download {
+    background: #ef4444;
+    color: white;
+}
+
+    .btn-download:hover {
+        background: #dc2626;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+    }
+
+.btn-email {
+    background: transparent;
+    color: white;
+    border: 2px solid #475569;
+}
+
+    .btn-email:hover {
+        border-color: #64748b;
+        background: #334155;
+    }
+
+@@media (max-width: 768px) {
+    .ticket-content {
+        grid-template-columns: 1fr;
+    }
+
+    .qr-section {
+        border-right: none;
+        border-bottom: 2px dashed #475569;
+        padding: 30px;
+    }
+
+    .ticket-info {
+        padding: 30px 20px;
+    }
+
+    .info-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .btn-action {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,39 @@
+﻿@model IEnumerable<DoAnDatVeXemPhim.Models.NavigationMenu>
+
+@* Tách menu cha (ParentId = null) *@
+@{
+    var parentMenus = Model.Where(m => m.ParentId == null).OrderBy(m => m.DisplayOrder);
+}
+
+<ul class="navbar-nav mr-auto">
+    @foreach (var parent in parentMenus)
+    {
+        @* Lấy menu con của mục hiện tại *@
+        var childMenus = Model.Where(m => m.ParentId == parent.MenuId).OrderBy(m => m.DisplayOrder).ToList();
+
+        if (childMenus.Count > 0)
+        {
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown_@parent.MenuId" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                    @parent.MenuName
+                </a>
+                <div class="dropdown-menu" aria-labelledby="navbarDropdown_@parent.MenuId">
+                    @foreach (var child in childMenus)
+                    {
+                        <a class="dropdown-item" href="@Url.Action(child.ActionName, child.ControllerName)">
+                            @child.MenuName
+                        </a>
+                    }
+                </div>
+            </li>
+        }
+        else
+        {
+            <li class="nav-item">
+                <a class="nav-link" href="@(string.IsNullOrEmpty(parent.LinkUrl) ? Url.Action(parent.ActionName, parent.ControllerName) : parent.LinkUrl)">
+                    @parent.MenuName
+                </a>
+            </li>
+        }
+    }
+</ul>

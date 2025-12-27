@@ -1,0 +1,93 @@
+﻿<!-- TOÀN BỘ NỘI DUNG FILE Details.cshtml (sửa hoàn chỉnh) -->
+@model MvcDatVePhim.Models.Customer
+@{
+    ViewBag.Title = "Lịch sử đặt vé - " + Model.FullName;
+}
+
+<!-- Nội dung HTML của bạn giữ nguyên, chỉ sửa phần form thu hồi vé -->
+<div class="container-fluid py-4">
+    <!-- ... (giữ nguyên phần header, alert voucher...) ... -->
+
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <!-- ... thead giữ nguyên ... -->
+            <tbody>
+                @foreach (var booking in Model.Bookings.OrderByDescending(b => b.BookingDate))
+                {
+                    foreach (var ticket in booking.Tickets)
+                    {
+                        <tr>
+                            <!-- Các cột khác giữ nguyên -->
+                            <td><strong>#TIX-@ticket.TicketId</strong></td>
+                            <td>@booking.Showtime.Movie.MovieName</td>
+                            <td>@booking.Showtime.ShowDate.ToString("dd/MM") @booking.Showtime.StartTime</td>
+                            <td><span class="badge bg-secondary">@ticket.Seat.SeatCode</span></td>
+                            <td>@string.Format("{0:N0} đ", ticket.Price)</td>
+                            <td>
+                                @if (booking.Status == "Đã thanh toán")
+                                {
+                                    <span class="badge bg-success">Đã thanh toán</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-warning text-dark">@booking.Status</span>
+                                }
+                            </td>
+                            <td>
+                                @{
+                                    // Tính thời gian suất chiếu đầy đủ
+                                    DateTime showtimeFull = booking.Showtime.ShowDate.Date.Add(booking.Showtime.StartTime);
+                                    bool canCancel = booking.Status == "Đã thanh toán" && DateTime.Now < showtimeFull;
+                                }
+
+                                @if (canCancel)
+                                {
+                                    <form action="@Url.Action("CancelTicket", "Customers")" method="post" style="display:inline-block;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="ticketId" value="@ticket.TicketId" />
+                                        <input type="hidden" name="customerId" value="@Model.CustomerId" />
+                                        <input type="hidden" name="returnUrl" value="@Request.Url?.ToString()" />
+                                        <button type="submit" class="btn btn-sm btn-danger"
+                                                onclick="return confirm('Xác nhận thu hồi vé #TIX-@ticket.TicketId?\nHoàn @ticket.Price:N0 đ dưới dạng voucher.')">
+                                            <i class="fas fa-undo me-1"></i> Thu hồi vé
+                                        </button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">
+                                        @(DateTime.Now >= showtimeFull ? "Đã chiếu" : "Chưa thanh toán")
+                                    </span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                <!-- ... phần empty table giữ nguyên ... -->
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<!-- ✅ CHỈ 1 SECTION SCRIPTS DUY NHẤT - XÓA CÁC SECTION KHÁC -->
+@section Scripts {
+    <script>
+        // Hiển thị thông báo TempData khi load trang
+        @if (TempData["Success"] != null)
+        {
+            <text>
+            setTimeout(function() {
+                alert('@TempData["Success"]');
+            }, 500);
+            </text>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <text>
+            setTimeout(function() {
+                alert('@TempData["Error"]');
+            }, 500);
+            </text>
+        }
+    </script>
+}

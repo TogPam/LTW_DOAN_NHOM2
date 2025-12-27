@@ -1,0 +1,109 @@
+﻿@model IEnumerable<MvcDatVePhim.Models.Room>
+
+@{
+    ViewBag.Title = "Quản lý Phòng chiếu";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold text-dark">Quản lý Phòng chiếu</h2>
+            <p class="text-muted">Danh sách các phòng chiếu hiện có trong hệ thống</p>
+        </div>
+        <a href="@Url.Action("Create","Rooms")" class="btn btn-primary shadow-sm px-4 rounded-pill">
+            <i class="fas fa-plus me-2"></i>Thêm phòng mới
+        </a>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col-xl-3 col-md-6">
+                <div class="card border-0 shadow-sm h-100 rounded-4 overflow-hidden room-card">
+                    <div class="card-body p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div class="icon-box bg-purple-light rounded-3 p-3 text-purple">
+                                <i class="fas fa-video fa-2x"></i>
+                            </div>
+                            @if (item.Status == "Hoạt động")
+                            {
+                                <span class="badge bg-success-light text-success rounded-pill px-3">Đang hoạt động</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger-light text-danger rounded-pill px-3">Bảo trì</span>
+                            }
+                        </div>
+
+                        <h4 class="fw-bold mb-1">@item.RoomName</h4>
+
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="me-4">
+                                <small class="text-muted d-block">Sức chứa</small>
+                                <span class="fw-bold"><i class="fas fa-chair me-1 text-primary"></i> @item.TotalSeats ghế</span>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-auto border-top pt-3">
+                            <a href="@Url.Action("Details","Rooms", new { id = item.RoomId })" class="btn btn-light flex-grow-1 rounded-pill">
+                                <i class="fas fa-eye me-1"></i> Chi tiết
+                            </a>
+                            <a href="@Url.Action("Edit","Rooms", new { id = item.RoomId })" class="btn btn-outline-primary rounded-circle p-2" style="width: 38px; height: 38px;">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a href="@Url.Action("Delete", "Rooms", new { id = item.RoomId })"
+                               class="btn btn-outline-danger rounded-circle p-2 d-flex align-items-center justify-conten    t-center"
+                               style="width: 38px; height: 38px;">
+                                <i class="fas fa-trash"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    /* CSS đồng bộ với giao diện tím của bạn */
+    :root {
+        --admin-purple: #6f42c1;
+        --purple-bg: #f3f0ff;
+    }
+
+    .bg-purple-light {
+        background-color: var(--purple-bg);
+    }
+
+    .text-purple {
+        color: var(--admin-purple);
+    }
+
+    .bg-success-light {
+        background-color: #e6fcf5;
+    }
+
+    .bg-danger-light {
+        background-color: #fff5f5;
+    }
+
+    .room-card {
+        transition: transform 0.3s ease, shadow 0.3s ease;
+    }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 1rem 3rem rgba(0,0,0,.1) !important;
+        }
+
+    .btn-primary {
+        background-color: var(--admin-purple);
+        border-color: var(--admin-purple);
+    }
+
+        .btn-primary:hover {
+            background-color: #59359a;
+        }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>

@@ -1,0 +1,318 @@
+﻿@model MvcDatVePhim.Models.DashboardViewModel
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewBag.Title = "Trang quản lý";
+
+    // Tính tháng trước và tháng sau
+    int thangTruoc = Model.ThangHienTai == 1 ? 12 : Model.ThangHienTai - 1;
+    int namThangTruoc = Model.ThangHienTai == 1 ? Model.NamHienTai - 1 : Model.NamHienTai;
+
+    int thangSau = Model.ThangHienTai == 12 ? 1 : Model.ThangHienTai + 1;
+    int namThangSau = Model.ThangHienTai == 12 ? Model.NamHienTai + 1 : Model.NamHienTai;
+}
+
+<style>
+    .stat-card {
+        background: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+
+        .stat-card h6 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h3 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+    .badge {
+        padding: 5px 10px;
+        border-radius: 4px;
+    }
+
+    .month-navigator {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        background: #f8f9fa;
+        padding: 10px 20px;
+        border-radius: 8px;
+        margin-bottom: 20px;
+    }
+
+        .month-navigator h4 {
+            margin: 0;
+            flex-grow: 1;
+            text-align: center;
+            color: #333;
+        }
+
+    .btn-nav {
+        min-width: 100px;
+    }
+</style>
+
+<div class="main">
+    <!-- THANH ĐIỀU HƯỚNG THÁNG -->
+    <div class="month-navigator">
+        <a href="@Url.Action("Index", new { thang = thangTruoc, nam = namThangTruoc })"
+           class="btn btn-outline-primary btn-nav">
+            <i class="fa fa-chevron-left"></i> Tháng trước
+        </a>
+
+        <h4>
+            <i class="fa fa-calendar"></i>
+            Tháng @Model.ThangHienTai / @Model.NamHienTai
+        </h4>
+
+        @if (Model.CoTheTien)
+        {
+            <a href="@Url.Action("Index", new { thang = thangSau, nam = namThangSau })"
+               class="btn btn-outline-primary btn-nav">
+                Tháng sau <i class="fa fa-chevron-right"></i>
+            </a>
+        }
+        else
+        {
+            <button class="btn btn-outline-secondary btn-nav" disabled>
+                Tháng sau <i class="fa fa-chevron-right"></i>
+            </button>
+        }
+    </div>
+
+    <div class="d-flex justify-content-between mb-4">
+        <div>
+            <h3>Trang quản lý hệ thống</h3>
+            <p class="text-muted">Tổng quan hoạt động rạp chiếu phim tháng @Model.ThangHienTai/@Model.NamHienTai</p>
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">
+            <i class="fa fa-print me-2"></i> In báo cáo
+        </button>
+    </div>
+
+    <!-- Thống kê tổng quan -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Doanh thu tháng này</h6>
+                <h3>@Model.DoanhThuHomNay.ToString("N0") ₫</h3>
+                @if (Model.TyLeDoanhThu >= 0)
+                {
+                    <span class="text-success"><i class="fa fa-arrow-up"></i> +@Model.TyLeDoanhThu.ToString("0.0")%</span>
+                }
+                else
+                {
+                    <span class="text-danger"><i class="fa fa-arrow-down"></i> @Model.TyLeDoanhThu.ToString("0.0")%</span>
+                }
+                <small class="text-muted"> so với tháng trước</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Vé đã bán</h6>
+                <h3>@Model.SoVeBanRa</h3>
+                @if (Model.TyLeVeBan >= 0)
+                {
+                    <span class="text-success"><i class="fa fa-arrow-up"></i> +@Model.TyLeVeBan.ToString("0.0")%</span>
+                }
+                else
+                {
+                    <span class="text-danger"><i class="fa fa-arrow-down"></i> @Model.TyLeVeBan.ToString("0.0")%</span>
+                }
+                <small class="text-muted"> so với tháng trước</small>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Phim đang chiếu</h6>
+                <h3>@Model.SoPhimDangChieu</h3>
+                <span class="text-muted">Đang hoạt động</span>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <h6>Khách hàng mới</h6>
+                <h3>@Model.SoKhachHangMoi</h3>
+                <span class="text-info">Tháng này</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Biểu đồ -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <div class="stat-card">
+                <h5>Doanh thu theo tháng (@Model.NamHienTai)</h5>
+                <canvas id="revenueChart" height="80"></canvas>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <h5>Số lượng vé bán ra (Tháng @Model.ThangHienTai)</h5>
+                <canvas id="ticketChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bảng đơn đặt vé trong tháng -->
+    <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5>Tất cả đơn đặt vé trong tháng @Model.ThangHienTai/@Model.NamHienTai</h5>
+            <span class="badge bg-primary">Tổng: @Model.DanhSachVeGanDay.Count vé</span>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>STT</th>
+                        <th>Mã vé</th>
+                        <th>Khách hàng</th>
+                        <th>Phim</th>
+                        <th>Ghế</th>
+                        <th>Ngày đặt</th>
+                        <th>Giá vé</th>
+                        <th>Trạng thái</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.DanhSachVeGanDay != null && Model.DanhSachVeGanDay.Any())
+                    {
+                        int stt = 1;
+                        foreach (var item in Model.DanhSachVeGanDay)
+                        {
+                            <tr>
+                                <td>@stt</td>
+                                <td><strong>#TIX-@item.TicketId</strong></td>
+                                <td>@(item.Booking != null && item.Booking.Customer != null ? item.Booking.Customer.FullName : "Khách lẻ")</td>
+                                <td>@(item.Booking != null && item.Booking.Showtime != null && item.Booking.Showtime.Movie != null ? item.Booking.Showtime.Movie.MovieName : "N/A")</td>
+                                <td>
+                                    <span class="badge bg-secondary">
+                                        @(item.Seat != null ? item.Seat.SeatCode : "N/A")
+                                    </span>
+                                </td>
+                                <td>@(item.Booking != null && item.Booking.BookingDate.HasValue ? item.Booking.BookingDate.Value.ToString("HH:mm dd/MM/yyyy") : "")</td>
+                                <td><strong>@item.Price.ToString("N0") ₫</strong></td>
+                                <td>
+                                    @if (item.Booking != null && item.Booking.Status == "Đã thanh toán")
+                                    {
+                                        <span class="badge bg-success">Đã thanh toán</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">Chờ xử lý</span>
+                                    }
+                                </td>
+                            </tr>
+                            stt++;
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">
+                                <i class="fa fa-inbox fa-3x mb-3 d-block"></i>
+                                <p>Chưa có vé nào trong tháng này</p>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Biểu đồ doanh thu theo tháng
+        const ctxRevenue = document.getElementById('revenueChart').getContext('2d');
+        new Chart(ctxRevenue, {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.DanhSachThang)),
+                datasets: [{
+                    label: 'Doanh thu (VNĐ)',
+                    data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.DoanhThuTheoThang)),
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    tension: 0.4,
+                    fill: true,
+                    pointRadius: 5,
+                    pointHoverRadius: 7
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: true,
+                        position: 'top'
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return 'Doanh thu: ' + context.parsed.y.toLocaleString('vi-VN') + ' ₫';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                if (value >= 1000000) {
+                                    return (value / 1000000).toFixed(1) + 'M';
+                                }
+                                return value.toLocaleString('vi-VN');
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Biểu đồ vé bán ra theo ngày
+        const ctxTicket = document.getElementById('ticketChart').getContext('2d');
+        new Chart(ctxTicket, {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.DanhSachNhan)),
+                datasets: [{
+                    label: 'Số vé',
+                    data: @Html.Raw(Newtonsoft.Json.JsonConvert.SerializeObject(Model.DuLieuVeTheoNgay)),
+                    backgroundColor: 'rgba(54, 162, 235, 0.6)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            stepSize: 1
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+}

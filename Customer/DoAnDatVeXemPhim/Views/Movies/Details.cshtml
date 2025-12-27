@@ -1,0 +1,188 @@
+﻿@model DoAnDatVeXemPhim.Models.Movie
+
+@{
+    ViewBag.Title = "Chi tiết phim: " + Model.MovieName;
+    // Lấy danh sách phim liên quan từ Controller
+    var relatedMovies = ViewBag.RelatedMovies as List<DoAnDatVeXemPhim.Models.Movie>;
+}
+
+<link rel="stylesheet" href="/assets/css/movie-detail.css" />
+
+<div class="container">
+    <div class="content-wrapper">
+
+        <nav class="breadcrumb-nav">
+            <a href="@Url.Action("Index", "Movies")">Trang chủ</a>
+            <span>/</span>
+            <span style="color: #fff;">@Model.MovieName</span>
+        </nav>
+
+        <div class="movie-detail-section">
+            <div class="movie-detail-container">
+                <div>
+                    <img src="@Model.PosterUrl" alt="@Model.MovieName" class="movie-poster-large">
+                </div>
+
+                <div class="movie-detail-info">
+                    <h1>@Model.MovieName</h1>
+
+                    <div class="movie-badges">
+                        @foreach (var mg in Model.Genres)
+                        {
+                            <span>@mg.GenreName</span>@(mg != Model.Genres.Last() ? "" : "")
+                        }
+                        <span class="badge-custom badge-age">P - Mọi lứa tuổi</span>
+                    </div>
+
+                    <div class="movie-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <div class="meta-label">Thời lượng</div>
+                                <div class="meta-value">@Model.Duration phút</div>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <div>
+                                <div class="meta-label">Khởi chiếu</div>
+                                <div class="meta-value">@Model.ReleaseDate.ToString("dd/MM/yyyy")</div>
+                            </div>
+                        </div>
+
+                        <div class="meta-item">
+                            <i class="fas fa-film"></i>
+                            <div>
+                                <div class="meta-label">Đạo diễn</div>
+                                <div class="meta-value">@Model.Director</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-user-friends"></i>
+                            <div>
+                                <div class="meta-label">Diễn viên</div>
+                                <div class="meta-value">@Model.Actors</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="movie-description">
+                        @Model.Description
+                    </div>
+                </div>
+            </div>
+
+            <div class="showtime-section">
+                <h2>Lịch chiếu</h2>
+
+                @{
+                    var distinctDates = Model.Showtimes
+                        .Select(s => s.ShowDate)
+                        .Distinct()
+                        .OrderBy(d => d)
+                        .ToList();
+                }
+
+                <div class="date-tabs">
+                    @for (int i = 0; i < distinctDates.Count; i++)
+                    {
+                        var date = distinctDates[i];
+                        var activeClass = (i == 0) ? "active" : "";
+                        var dayName = System.Globalization.CultureInfo.GetCultureInfo("vi-VN").DateTimeFormat.GetDayName(date.DayOfWeek);
+                        var dateStr = date.ToString("dd/MM");
+
+                        <button class="date-tab @activeClass"
+                                onclick="openDateTab(event, 'date-@date.ToString("yyyyMMdd")')">
+                            @dayName, @dateStr
+                        </button>
+                    }
+                </div>
+
+                <div class="showtime-format">
+                    <h3 class="format-title">2D Phụ đề</h3>
+
+                    @for (int i = 0; i < distinctDates.Count; i++)
+                    {
+                        var date = distinctDates[i];
+                        var displayStyle = (i == 0) ? "display: flex;" : "display: none;";
+                        var showtimesInDate = Model.Showtimes.Where(s => s.ShowDate == date).ToList();
+
+                        <div id="date-@date.ToString("yyyyMMdd")" class="time-slots-container" style="@displayStyle flex-wrap: wrap; gap: 10px;">
+                            @foreach (var showtime in showtimesInDate)
+                            {
+                                if (showtime.IsSoldOut)
+                                {
+                                    <div class="time-slot sold-out">
+                                        <div class="slot-time">@showtime.StartTime.ToString(@"hh\:mm")</div>
+                                        <div class="slot-status" style="font-size: 0.8rem; color: #ff4444;">Hết vé</div>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <a href="@Url.Action("SeatSelection", "Movies", new { id = showtime.ShowtimeId })" class="time-slot">
+                                        <div class="slot-time">@showtime.StartTime.ToString(@"hh\:mm")</div>
+                                        <div class="slot-end">~@showtime.EndTime.ToString(@"hh\:mm")</div>
+                                    </a>
+                                }
+                            }
+                        </div>
+                    }
+
+                    @if (distinctDates.Count == 0)
+                    {
+                        <p style="color: #888; margin-top: 20px;">Chưa có lịch chiếu cho phim này.</p>
+                    }
+                </div>
+            </div>
+        </div>
+
+        @if (relatedMovies != null && relatedMovies.Any())
+        {
+            <div class="related-movies-section">
+                <h2 class="section-title">Có thể bạn sẽ thích</h2>
+
+                <div class="related-grid">
+                    @foreach (var item in relatedMovies)
+                    {
+                        <a href="@Url.Action("Details", "Movies", new { id = item.MovieId })" class="related-card">
+                            <div class="related-poster-wrapper">
+                                <img src="@item.PosterUrl" alt="@item.MovieName" class="related-poster">
+                                <div class="related-overlay">
+                                    <span class="btn-view">Chi tiết</span>
+                                </div>
+                            </div>
+                            <h4 class="related-title">@item.MovieName</h4>
+                        </a>
+                    }
+                </div>
+            </div>
+        }
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function openDateTab(evt, dateId) {
+            // 1. Ẩn tất cả các danh sách giờ chiếu
+            var contents = document.getElementsByClassName("time-slots-container");
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].style.display = "none";
+            }
+
+            // 2. Xóa class 'active' ở tất cả các tab
+            var tabs = document.getElementsByClassName("date-tab");
+            for (var i = 0; i < tabs.length; i++) {
+                tabs[i].className = tabs[i].className.replace(" active", "");
+            }
+
+            // 3. Hiện giờ chiếu của ngày được chọn và thêm class active cho tab đó
+            document.getElementById(dateId).style.display = "flex";
+            evt.currentTarget.className += " active";
+        }
+    </script>
+}

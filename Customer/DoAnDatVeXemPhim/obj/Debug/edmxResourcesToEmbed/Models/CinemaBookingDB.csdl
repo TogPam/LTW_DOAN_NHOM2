@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CinemaBookingDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="CinemaBookingDBEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="Bookings" EntityType="CinemaBookingDBModel.Booking" />
+    <EntitySet Name="Customers" EntityType="CinemaBookingDBModel.Customer" />
+    <EntitySet Name="Genres" EntityType="CinemaBookingDBModel.Genre" />
+    <EntitySet Name="Movies" EntityType="CinemaBookingDBModel.Movie" />
+    <EntitySet Name="NavigationMenus" EntityType="CinemaBookingDBModel.NavigationMenu" />
+    <EntitySet Name="Payments" EntityType="CinemaBookingDBModel.Payment" />
+    <EntitySet Name="Rooms" EntityType="CinemaBookingDBModel.Room" />
+    <EntitySet Name="Seats" EntityType="CinemaBookingDBModel.Seat" />
+    <EntitySet Name="Seat_Showtime" EntityType="CinemaBookingDBModel.Seat_Showtime" />
+    <EntitySet Name="Showtimes" EntityType="CinemaBookingDBModel.Showtime" />
+    <EntitySet Name="Tickets" EntityType="CinemaBookingDBModel.Ticket" />
+    <EntitySet Name="Users" EntityType="CinemaBookingDBModel.User" />
+    <AssociationSet Name="FK__Booking__Custome__73BA3083" Association="CinemaBookingDBModel.FK__Booking__Custome__73BA3083">
+      <End Role="Customer" EntitySet="Customers" />
+      <End Role="Booking" EntitySet="Bookings" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Booking__Showtim__74AE54BC" Association="CinemaBookingDBModel.FK__Booking__Showtim__74AE54BC">
+      <End Role="Showtime" EntitySet="Showtimes" />
+      <End Role="Booking" EntitySet="Bookings" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Payment__Booking__7D439ABD" Association="CinemaBookingDBModel.FK__Payment__Booking__7D439ABD">
+      <End Role="Booking" EntitySet="Bookings" />
+      <End Role="Payment" EntitySet="Payments" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ticket__BookingI__778AC167" Association="CinemaBookingDBModel.FK__Ticket__BookingI__778AC167">
+      <End Role="Booking" EntitySet="Bookings" />
+      <End Role="Ticket" EntitySet="Tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Showtime__MovieI__5CD6CB2B" Association="CinemaBookingDBModel.FK__Showtime__MovieI__5CD6CB2B">
+      <End Role="Movie" EntitySet="Movies" />
+      <End Role="Showtime" EntitySet="Showtimes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Navigatio__Paren__02084FDA" Association="CinemaBookingDBModel.FK__Navigatio__Paren__02084FDA">
+      <End Role="NavigationMenu" EntitySet="NavigationMenus" />
+      <End Role="NavigationMenu1" EntitySet="NavigationMenus" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Seat__RoomId__59FA5E80" Association="CinemaBookingDBModel.FK__Seat__RoomId__59FA5E80">
+      <End Role="Room" EntitySet="Rooms" />
+      <End Role="Seat" EntitySet="Seats" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Showtime__RoomId__5DCAEF64" Association="CinemaBookingDBModel.FK__Showtime__RoomId__5DCAEF64">
+      <End Role="Room" EntitySet="Rooms" />
+      <End Role="Showtime" EntitySet="Showtimes" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Seat_Show__SeatI__628FA481" Association="CinemaBookingDBModel.FK__Seat_Show__SeatI__628FA481">
+      <End Role="Seat" EntitySet="Seats" />
+      <End Role="Seat_Showtime" EntitySet="Seat_Showtime" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Ticket__SeatId__787EE5A0" Association="CinemaBookingDBModel.FK__Ticket__SeatId__787EE5A0">
+      <End Role="Seat" EntitySet="Seats" />
+      <End Role="Ticket" EntitySet="Tickets" />
+    </AssociationSet>
+    <AssociationSet Name="FK__Seat_Show__Showt__619B8048" Association="CinemaBookingDBModel.FK__Seat_Show__Showt__619B8048">
+      <End Role="Showtime" EntitySet="Showtimes" />
+      <End Role="Seat_Showtime" EntitySet="Seat_Showtime" />
+    </AssociationSet>
+    <AssociationSet Name="Movie_Genre" Association="CinemaBookingDBModel.Movie_Genre">
+      <End Role="Genre" EntitySet="Genres" />
+      <End Role="Movie" EntitySet="Movies" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="Booking">
+    <Key>
+      <PropertyRef Name="BookingId" />
+    </Key>
+    <Property Name="BookingId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CustomerId" Type="Int32" Nullable="false" />
+    <Property Name="ShowtimeId" Type="Int32" Nullable="false" />
+    <Property Name="BookingDate" Type="DateTime" Precision="3" />
+    <Property Name="TotalAmount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="BookingCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Customer" Relationship="CinemaBookingDBModel.FK__Booking__Custome__73BA3083" FromRole="Booking" ToRole="Customer" />
+    <NavigationProperty Name="Showtime" Relationship="CinemaBookingDBModel.FK__Booking__Showtim__74AE54BC" FromRole="Booking" ToRole="Showtime" />
+    <NavigationProperty Name="Payments" Relationship="CinemaBookingDBModel.FK__Payment__Booking__7D439ABD" FromRole="Booking" ToRole="Payment" />
+    <NavigationProperty Name="Tickets" Relationship="CinemaBookingDBModel.FK__Ticket__BookingI__778AC167" FromRole="Booking" ToRole="Ticket" />
+  </EntityType>
+  <EntityType Name="Customer">
+    <Key>
+      <PropertyRef Name="CustomerId" />
+    </Key>
+    <Property Name="CustomerId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" Nullable="false" MaxLength="15" FixedLength="false" Unicode="true" />
+    <Property Name="Username" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="RegisterDate" Type="DateTime" Precision="3" />
+    <Property Name="Note" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Bookings" Relationship="CinemaBookingDBModel.FK__Booking__Custome__73BA3083" FromRole="Customer" ToRole="Booking" />
+  </EntityType>
+  <EntityType Name="Genre">
+    <Key>
+      <PropertyRef Name="GenreId" />
+    </Key>
+    <Property Name="GenreId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GenreName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Movies" Relationship="CinemaBookingDBModel.Movie_Genre" FromRole="Genre" ToRole="Movie" />
+  </EntityType>
+  <EntityType Name="Movie">
+    <Key>
+      <PropertyRef Name="MovieId" />
+    </Key>
+    <Property Name="MovieId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MovieName" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+    <Property Name="Duration" Type="Int32" Nullable="false" />
+    <Property Name="ReleaseDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PosterUrl" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="IsActive" Type="Boolean" />
+    <Property Name="Director" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Actors" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Showtimes" Relationship="CinemaBookingDBModel.FK__Showtime__MovieI__5CD6CB2B" FromRole="Movie" ToRole="Showtime" />
+    <NavigationProperty Name="Genres" Relationship="CinemaBookingDBModel.Movie_Genre" FromRole="Movie" ToRole="Genre" />
+  </EntityType>
+  <EntityType Name="NavigationMenu">
+    <Key>
+      <PropertyRef Name="MenuId" />
+    </Key>
+    <Property Name="MenuId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MenuName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ControllerName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ActionName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="LinkUrl" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="ParentId" Type="Int32" />
+    <Property Name="DisplayOrder" Type="Int32" />
+    <Property Name="IsActive" Type="Boolean" />
+    <NavigationProperty Name="NavigationMenu1" Relationship="CinemaBookingDBModel.FK__Navigatio__Paren__02084FDA" FromRole="NavigationMenu" ToRole="NavigationMenu1" />
+    <NavigationProperty Name="NavigationMenu2" Relationship="CinemaBookingDBModel.FK__Navigatio__Paren__02084FDA" FromRole="NavigationMenu1" ToRole="NavigationMenu" />
+  </EntityType>
+  <EntityType Name="Payment">
+    <Key>
+      <PropertyRef Name="PaymentId" />
+    </Key>
+    <Property Name="PaymentId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BookingId" Type="Int32" Nullable="false" />
+    <Property Name="PaymentMethod" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Amount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <Property Name="PaymentDate" Type="DateTime" Precision="3" />
+    <Property Name="TransactionId" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Booking" Relationship="CinemaBookingDBModel.FK__Payment__Booking__7D439ABD" FromRole="Payment" ToRole="Booking" />
+  </EntityType>
+  <EntityType Name="Room">
+    <Key>
+      <PropertyRef Name="RoomId" />
+    </Key>
+    <Property Name="RoomId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoomName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TotalSeats" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Seats" Relationship="CinemaBookingDBModel.FK__Seat__RoomId__59FA5E80" FromRole="Room" ToRole="Seat" />
+    <NavigationProperty Name="Showtimes" Relationship="CinemaBookingDBModel.FK__Showtime__RoomId__5DCAEF64" FromRole="Room" ToRole="Showtime" />
+  </EntityType>
+  <EntityType Name="Seat">
+    <Key>
+      <PropertyRef Name="SeatId" />
+    </Key>
+    <Property Name="SeatId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RoomId" Type="Int32" Nullable="false" />
+    <Property Name="SeatCode" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="SeatType" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Room" Relationship="CinemaBookingDBModel.FK__Seat__RoomId__59FA5E80" FromRole="Seat" ToRole="Room" />
+    <NavigationProperty Name="Seat_Showtime" Relationship="CinemaBookingDBModel.FK__Seat_Show__SeatI__628FA481" FromRole="Seat" ToRole="Seat_Showtime" />
+    <NavigationProperty Name="Tickets" Relationship="CinemaBookingDBModel.FK__Ticket__SeatId__787EE5A0" FromRole="Seat" ToRole="Ticket" />
+  </EntityType>
+  <EntityType Name="Seat_Showtime">
+    <Key>
+      <PropertyRef Name="ShowtimeId" />
+      <PropertyRef Name="SeatId" />
+    </Key>
+    <Property Name="ShowtimeId" Type="Int32" Nullable="false" />
+    <Property Name="SeatId" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Seat" Relationship="CinemaBookingDBModel.FK__Seat_Show__SeatI__628FA481" FromRole="Seat_Showtime" ToRole="Seat" />
+    <NavigationProperty Name="Showtime" Relationship="CinemaBookingDBModel.FK__Seat_Show__Showt__619B8048" FromRole="Seat_Showtime" ToRole="Showtime" />
+  </EntityType>
+  <EntityType Name="Showtime">
+    <Key>
+      <PropertyRef Name="ShowtimeId" />
+    </Key>
+    <Property Name="ShowtimeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="MovieId" Type="Int32" Nullable="false" />
+    <Property Name="RoomId" Type="Int32" Nullable="false" />
+    <Property Name="ShowDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="StartTime" Type="Time" Nullable="false" Precision="7" />
+    <Property Name="EndTime" Type="Time" Nullable="false" Precision="7" />
+    <Property Name="BasePrice" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <NavigationProperty Name="Bookings" Relationship="CinemaBookingDBModel.FK__Booking__Showtim__74AE54BC" FromRole="Showtime" ToRole="Booking" />
+    <NavigationProperty Name="Movie" Relationship="CinemaBookingDBModel.FK__Showtime__MovieI__5CD6CB2B" FromRole="Showtime" ToRole="Movie" />
+    <NavigationProperty Name="Room" Relationship="CinemaBookingDBModel.FK__Showtime__RoomId__5DCAEF64" FromRole="Showtime" ToRole="Room" />
+    <NavigationProperty Name="Seat_Showtime" Relationship="CinemaBookingDBModel.FK__Seat_Show__Showt__619B8048" FromRole="Showtime" ToRole="Seat_Showtime" />
+  </EntityType>
+  <EntityType Name="Ticket">
+    <Key>
+      <PropertyRef Name="TicketId" />
+    </Key>
+    <Property Name="TicketId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BookingId" Type="Int32" Nullable="false" />
+    <Property Name="SeatId" Type="Int32" Nullable="false" />
+    <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+    <NavigationProperty Name="Booking" Relationship="CinemaBookingDBModel.FK__Ticket__BookingI__778AC167" FromRole="Ticket" ToRole="Booking" />
+    <NavigationProperty Name="Seat" Relationship="CinemaBookingDBModel.FK__Ticket__SeatId__787EE5A0" FromRole="Ticket" ToRole="Seat" />
+  </EntityType>
+  <EntityType Name="User">
+    <Key>
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="UserId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FullName" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="Role" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Username" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="PasswordHash" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="CreatedDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <Association Name="FK__Booking__Custome__73BA3083">
+    <End Type="CinemaBookingDBModel.Customer" Role="Customer" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Booking" Role="Booking" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Customer">
+        <PropertyRef Name="CustomerId" />
+      </Principal>
+      <Dependent Role="Booking">
+        <PropertyRef Name="CustomerId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Booking__Showtim__74AE54BC">
+    <End Type="CinemaBookingDBModel.Showtime" Role="Showtime" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Booking" Role="Booking" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Showtime">
+        <PropertyRef Name="ShowtimeId" />
+      </Principal>
+      <Dependent Role="Booking">
+        <PropertyRef Name="ShowtimeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Payment__Booking__7D439ABD">
+    <End Type="CinemaBookingDBModel.Booking" Role="Booking" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Payment" Role="Payment" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Booking">
+        <PropertyRef Name="BookingId" />
+      </Principal>
+      <Dependent Role="Payment">
+        <PropertyRef Name="BookingId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ticket__BookingI__778AC167">
+    <End Type="CinemaBookingDBModel.Booking" Role="Booking" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="CinemaBookingDBModel.Ticket" Role="Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Booking">
+        <PropertyRef Name="BookingId" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="BookingId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Showtime__MovieI__5CD6CB2B">
+    <End Type="CinemaBookingDBModel.Movie" Role="Movie" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Showtime" Role="Showtime" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Movie">
+        <PropertyRef Name="MovieId" />
+      </Principal>
+      <Dependent Role="Showtime">
+        <PropertyRef Name="MovieId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Navigatio__Paren__02084FDA">
+    <End Type="CinemaBookingDBModel.NavigationMenu" Role="NavigationMenu" Multiplicity="0..1" />
+    <End Type="CinemaBookingDBModel.NavigationMenu" Role="NavigationMenu1" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="NavigationMenu">
+        <PropertyRef Name="MenuId" />
+      </Principal>
+      <Dependent Role="NavigationMenu1">
+        <PropertyRef Name="ParentId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Seat__RoomId__59FA5E80">
+    <End Type="CinemaBookingDBModel.Room" Role="Room" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="CinemaBookingDBModel.Seat" Role="Seat" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Room">
+        <PropertyRef Name="RoomId" />
+      </Principal>
+      <Dependent Role="Seat">
+        <PropertyRef Name="RoomId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Showtime__RoomId__5DCAEF64">
+    <End Type="CinemaBookingDBModel.Room" Role="Room" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Showtime" Role="Showtime" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Room">
+        <PropertyRef Name="RoomId" />
+      </Principal>
+      <Dependent Role="Showtime">
+        <PropertyRef Name="RoomId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Seat_Show__SeatI__628FA481">
+    <End Type="CinemaBookingDBModel.Seat" Role="Seat" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Seat_Showtime" Role="Seat_Showtime" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Seat">
+        <PropertyRef Name="SeatId" />
+      </Principal>
+      <Dependent Role="Seat_Showtime">
+        <PropertyRef Name="SeatId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Ticket__SeatId__787EE5A0">
+    <End Type="CinemaBookingDBModel.Seat" Role="Seat" Multiplicity="1" />
+    <End Type="CinemaBookingDBModel.Ticket" Role="Ticket" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Seat">
+        <PropertyRef Name="SeatId" />
+      </Principal>
+      <Dependent Role="Ticket">
+        <PropertyRef Name="SeatId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK__Seat_Show__Showt__619B8048">
+    <End Type="CinemaBookingDBModel.Showtime" Role="Showtime" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="CinemaBookingDBModel.Seat_Showtime" Role="Seat_Showtime" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Showtime">
+        <PropertyRef Name="ShowtimeId" />
+      </Principal>
+      <Dependent Role="Seat_Showtime">
+        <PropertyRef Name="ShowtimeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="Movie_Genre">
+    <End Type="CinemaBookingDBModel.Genre" Role="Genre" Multiplicity="*" />
+    <End Type="CinemaBookingDBModel.Movie" Role="Movie" Multiplicity="*" />
+  </Association>
+</Schema>

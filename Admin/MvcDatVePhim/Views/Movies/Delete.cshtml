@@ -1,0 +1,78 @@
+﻿@model MvcDatVePhim.Models.Movie
+
+@{
+    ViewBag.Title = "Dừng Chiếu Phim";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card-header bg-danger text-white text-center py-4">
+    <i class="fas fa-exclamation-triangle fa-3x mb-3"></i>
+    <h3 class="fw-bold mb-0">Xác Nhận Xóa Vĩnh Viễn</h3>
+    <p class="mb-0 opacity-75">
+        @if (ViewBag.CoTheXoaCung != null && (bool)ViewBag.CoTheXoaCung)
+        {
+            <text>Phim sạch - Có thể xóa an toàn!</text>
+        }
+        else
+        {
+            <text>⚠️ Phim có dữ liệu liên quan - KHÔNG NÊN xóa!</text>
+        }
+    </p>
+</div>
+
+<!-- ✅ THÔNG BÁO TRẠNG THÁI XÓA -->
+@if (ViewBag.CoTheXoaCung != null && (bool)ViewBag.CoTheXoaCung)
+{
+    <div class="alert alert-success mb-4">
+        <i class="fas fa-check-circle me-2"></i>
+        <strong>✅ AN TOÀN:</strong> Phim này <strong>CHƯA CÓ</strong> lịch chiếu hoặc vé bán.
+        Có thể xóa vĩnh viễn an toàn!
+    </div>
+}
+else
+{
+    <div class="alert alert-danger mb-4">
+        <i class="fas fa-exclamation-triangle me-2"></i>
+        <strong>⚠️ NGUY HIỂM:</strong> Phim có <strong>@ViewBag.SoShowtime lịch chiếu</strong>,
+        <strong>@ViewBag.SoBooking đơn đặt vé</strong>, <strong>@ViewBag.SoTicket vé</strong> đã bán
+        (<strong>@ViewBag.TongDuLieuLienQuan dữ liệu liên quan</strong>).
+        <br><small class="text-muted">Xóa sẽ mất toàn bộ lịch sử doanh thu!</small>
+    </div>
+}
+
+<!-- SỬA NÚT SUBMIT - CHỈ CHO XÓA KHI AN TOÀN -->
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="d-flex justify-content-center gap-3">
+        <a href="@Url.Action("DanhSach")" class="btn btn-outline-secondary px-5 rounded-pill">
+            <i class="fas fa-times me-2"></i>Hủy bỏ
+        </a>
+        @if (ViewBag.CoTheXoaCung != null && (bool)ViewBag.CoTheXoaCung)
+        {
+            <button type="submit" class="btn btn-danger px-5 rounded-pill shadow">
+                <i class="fas fa-trash-alt me-2"></i>Xóa Vĩnh Viễn (An Toàn)
+            </button>
+        }
+        else
+        {
+            <button type="button" class="btn btn-danger px-5 rounded-pill shadow" disabled
+                    title="Không thể xóa - Phim có dữ liệu liên quan">
+                <i class="fas fa-ban me-2"></i>Không Thể Xóa
+            </button>
+        }
+    </div>
+}
+
+<style>
+    /* Hiệu ứng rung nhẹ cho icon cảnh báo */
+    .fa-exclamation-triangle {
+        animation: shake 0.5s infinite;
+    }
+
+
+
+    .card {
+        border-radius: 20px !important;
+    }
+</style>

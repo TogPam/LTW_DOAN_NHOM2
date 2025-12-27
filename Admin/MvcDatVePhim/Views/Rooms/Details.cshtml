@@ -1,0 +1,167 @@
+﻿@model MvcDatVePhim.Models.RoomDetailsViewModel
+
+@{
+    ViewBag.Title = "Chi tiết Phòng chiếu - " + Model.RoomName;
+}
+
+<div class="container py-5">
+    <div class="row">
+        <!-- Thông tin phòng -->
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-purple text-white p-3">
+                    <h5 class="mb-0"><i class="fas fa-info-circle me-2"></i>Thông tin phòng</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Tên phòng chiếu</label>
+                        <span class="h5 fw-bold text-dark">@Model.RoomName</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Tổng số ghế</label>
+                        <span class="fw-bold"><i class="fas fa-chair me-1 text-primary"></i> @Model.TotalSeats Ghế</span>
+                    </div>
+                    <div class="mb-3">
+                        <label class="text-muted small d-block">Số ghế hiện có</label>
+                        <span class="fw-bold text-success">@Model.Seats.Count ghế</span>
+                    </div>
+                    <div class="mb-4">
+                        <label class="text-muted small d-block">Trạng thái</label>
+                        @if (Model.Status == "Hoạt động")
+                        {
+                            <span class="badge bg-success-light text-success rounded-pill px-3">Đang hoạt động</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger-light text-danger rounded-pill px-3">Bảo trì</span>
+                        }
+                    </div>
+                    <hr />
+                    <div class="d-grid gap-2">
+                        <a href="@Url.Action("Edit", new { id = Model.RoomId })" class="btn btn-primary rounded-pill">
+                            <i class="fas fa-edit me-1"></i> Chỉnh sửa
+                        </a>
+                        <a href="@Url.Action("PhongChieu", "Movies")" class="btn btn-light rounded-pill">
+                            <i class="fas fa-arrow-left me-1"></i> Quay lại danh sách
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sơ đồ ghế -->
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-header bg-white p-3 border-bottom d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 text-dark"><i class="fas fa-th me-2 text-purple"></i>Sơ đồ ghế (@Model.Seats.Count ghế)</h5>
+                    <div>
+                        <span class="badge bg-secondary me-2">Thường</span>
+                        <span class="badge bg-warning text-dark">VIP</span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="mt-4 text-center">
+                        <small class="text-muted">Màn hình chiếu phim</small>
+                        <div class="screen mt-2"></div>
+                    </div>
+                    <div class="seat-container" id="seatGrid">
+                        @{
+                            // Nhóm ghế theo hàng (A, B, C...)
+                            var seatGroups = Model.Seats
+                                .GroupBy(s => s.SeatCode.Substring(0, 1))
+                                .OrderBy(g => g.Key);
+                        }
+
+                        @if (!seatGroups.Any())
+                        {
+                            <div class="text-center py-5 text-muted">
+                                <i class="fas fa-chair fa-3x mb-3 opacity-50"></i>
+                                <p>Chưa có ghế nào được tạo cho phòng này.</p>
+                                <a href="@Url.Action("CreateSeats", "Rooms", new { roomId = Model.RoomId })" class="btn btn-primary btn-sm">Tạo ghế tự động</a>
+                            </div>
+                        }
+                        else
+                        {
+                            foreach (var group in seatGroups)
+                            {
+                                <div class="seat-row">
+                                    <span class="row-label">@group.Key</span>
+                                    @foreach (var seat in group.OrderBy(s => int.Parse(s.SeatCode.Substring(1))))
+                                    {
+                                        var isVip = (seat.SeatType ?? "").Trim().ToUpper() == "VIP";
+                                        var seatClass = isVip ? "seat vip" : "seat normal";
+
+                                        <div class="@seatClass" title="@seat.SeatCode - @(isVip ? "VIP" : "Thường")">
+                                            @seat.SeatCode.Substring(1) <!-- Chỉ hiển thị số ghế -->
+                                        </div>
+                                    }
+                                    <span class="row-label">@group.Key</span>
+                                </div>
+                            }
+                        }
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .seat-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 30px 20px;
+        background: #f8f9fa;
+        border-radius: 12px;
+    }
+
+    .seat-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .row-label {
+        width: 30px;
+        font-weight: bold;
+        color: #6f42c1;
+        text-align: center;
+    }
+
+    .seat {
+        width: 40px;
+        height: 40px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        font-weight: bold;
+        color: white;
+        cursor: default;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+        .seat.normal {
+            background: #6c757d;
+        }
+
+        .seat.vip {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: #333;
+            box-shadow: 0 4px 8px rgba(255,215,0,0.4);
+        }
+
+    .screen {
+        width: 80%;
+        height: 20px;
+        background: linear-gradient(to bottom, #333, #111);
+        border-radius: 10px;
+        margin: 30px auto 0;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    }
+</style>
